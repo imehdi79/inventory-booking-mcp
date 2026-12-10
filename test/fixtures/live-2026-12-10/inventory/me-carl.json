@@ -1,0 +1,27 @@
+{
+  "userId": "e060afe2-8b77-51e4-8ceb-cedfda55bb53",
+  "name": "Carl Clerk",
+  "email": "carl@kestrel.example",
+  "orgId": "df5ecfb7-bf97-5901-b1da-8db7315dc381",
+  "orgName": "Kestrel Supply Co.",
+  "orgKind": "company",
+  "roles": [
+    {
+      "role": "clerk",
+      "scope": {
+        "type": "warehouse",
+        "id": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b"
+      }
+    }
+  ],
+  "permissions": [
+    "demo.race",
+    "item.read",
+    "stock.adjust.request",
+    "stock.issue",
+    "stock.read",
+    "stock.receive",
+    "transfer.receive",
+    "transfer.ship"
+  ]
+}

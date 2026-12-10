@@ -1,0 +1,532 @@
+{
+  "options": [
+    {
+      "roomTypeId": "0c3c24e4-09d4-5943-b02d-d647edef4134",
+      "roomTypeName": "Family Room",
+      "ratePlanId": "fee9d625-79f2-5ea9-86aa-0fa70b7846f2",
+      "ratePlanCode": "BAR",
+      "cancellationPolicy": "FLEX_2D_FIRST_NIGHT",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 4,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "price": {
+            "amountMinor": 25200,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 21420,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 23990,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 2570,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "price": {
+            "amountMinor": 25200,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 21420,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 23990,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 2570,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "priceTotal": {
+        "amountMinor": 50400,
+        "currency": "EUR"
+      },
+      "netTotal": {
+        "amountMinor": 42840,
+        "currency": "EUR"
+      },
+      "sellTotal": {
+        "amountMinor": 47980,
+        "currency": "EUR"
+      },
+      "marginTotal": {
+        "amountMinor": 5140,
+        "currency": "EUR"
+      }
+    },
+    {
+      "roomTypeId": "0c3c24e4-09d4-5943-b02d-d647edef4134",
+      "roomTypeName": "Family Room",
+      "ratePlanId": "4466d64c-0b85-5d1f-98f4-80fab298fbb3",
+      "ratePlanCode": "NONREF",
+      "cancellationPolicy": "NON_REFUNDABLE",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 4,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "price": {
+            "amountMinor": 22680,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 19278,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 21591,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 2313,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "price": {
+            "amountMinor": 22680,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 19278,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 21591,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 2313,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "priceTotal": {
+        "amountMinor": 45360,
+        "currency": "EUR"
+      },
+      "netTotal": {
+        "amountMinor": 38556,
+        "currency": "EUR"
+      },
+      "sellTotal": {
+        "amountMinor": 43182,
+        "currency": "EUR"
+      },
+      "marginTotal": {
+        "amountMinor": 4626,
+        "currency": "EUR"
+      }
+    },
+    {
+      "roomTypeId": "276a7169-3246-5d56-b109-b53dbc5284c5",
+      "roomTypeName": "Standard Double",
+      "ratePlanId": "fee9d625-79f2-5ea9-86aa-0fa70b7846f2",
+      "ratePlanCode": "BAR",
+      "cancellationPolicy": "FLEX_2D_FIRST_NIGHT",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 58,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "price": {
+            "amountMinor": 14400,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 12240,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 13709,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 1469,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "price": {
+            "amountMinor": 14400,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 12240,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 13709,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 1469,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "priceTotal": {
+        "amountMinor": 28800,
+        "currency": "EUR"
+      },
+      "netTotal": {
+        "amountMinor": 24480,
+        "currency": "EUR"
+      },
+      "sellTotal": {
+        "amountMinor": 27418,
+        "currency": "EUR"
+      },
+      "marginTotal": {
+        "amountMinor": 2938,
+        "currency": "EUR"
+      }
+    },
+    {
+      "roomTypeId": "276a7169-3246-5d56-b109-b53dbc5284c5",
+      "roomTypeName": "Standard Double",
+      "ratePlanId": "4466d64c-0b85-5d1f-98f4-80fab298fbb3",
+      "ratePlanCode": "NONREF",
+      "cancellationPolicy": "NON_REFUNDABLE",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 58,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "price": {
+            "amountMinor": 12960,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 11016,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 12338,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 1322,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "price": {
+            "amountMinor": 12960,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 11016,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 12338,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 1322,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "priceTotal": {
+        "amountMinor": 25920,
+        "currency": "EUR"
+      },
+      "netTotal": {
+        "amountMinor": 22032,
+        "currency": "EUR"
+      },
+      "sellTotal": {
+        "amountMinor": 24676,
+        "currency": "EUR"
+      },
+      "marginTotal": {
+        "amountMinor": 2644,
+        "currency": "EUR"
+      }
+    },
+    {
+      "roomTypeId": "88bbc40d-b1ac-5678-9467-56dc2e260d75",
+      "roomTypeName": "Suite",
+      "ratePlanId": "fee9d625-79f2-5ea9-86aa-0fa70b7846f2",
+      "ratePlanCode": "BAR",
+      "cancellationPolicy": "FLEX_2D_FIRST_NIGHT",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 3,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "price": {
+            "amountMinor": 34800,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 29580,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 33130,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 3550,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "price": {
+            "amountMinor": 34800,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 29580,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 33130,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 3550,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "priceTotal": {
+        "amountMinor": 69600,
+        "currency": "EUR"
+      },
+      "netTotal": {
+        "amountMinor": 59160,
+        "currency": "EUR"
+      },
+      "sellTotal": {
+        "amountMinor": 66260,
+        "currency": "EUR"
+      },
+      "marginTotal": {
+        "amountMinor": 7100,
+        "currency": "EUR"
+      }
+    },
+    {
+      "roomTypeId": "88bbc40d-b1ac-5678-9467-56dc2e260d75",
+      "roomTypeName": "Suite",
+      "ratePlanId": "4466d64c-0b85-5d1f-98f4-80fab298fbb3",
+      "ratePlanCode": "NONREF",
+      "cancellationPolicy": "NON_REFUNDABLE",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 3,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "price": {
+            "amountMinor": 31320,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 26622,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 29817,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 3195,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "price": {
+            "amountMinor": 31320,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 26622,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 29817,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 3195,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "priceTotal": {
+        "amountMinor": 62640,
+        "currency": "EUR"
+      },
+      "netTotal": {
+        "amountMinor": 53244,
+        "currency": "EUR"
+      },
+      "sellTotal": {
+        "amountMinor": 59634,
+        "currency": "EUR"
+      },
+      "marginTotal": {
+        "amountMinor": 6390,
+        "currency": "EUR"
+      }
+    },
+    {
+      "roomTypeId": "92cc8f8a-6885-59ca-beab-928235f34043",
+      "roomTypeName": "Superior Double",
+      "ratePlanId": "fee9d625-79f2-5ea9-86aa-0fa70b7846f2",
+      "ratePlanCode": "BAR",
+      "cancellationPolicy": "FLEX_2D_FIRST_NIGHT",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 10,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "price": {
+            "amountMinor": 19800,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 16830,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 18850,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 2020,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "price": {
+            "amountMinor": 19800,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 16830,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 18850,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 2020,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "priceTotal": {
+        "amountMinor": 39600,
+        "currency": "EUR"
+      },
+      "netTotal": {
+        "amountMinor": 33660,
+        "currency": "EUR"
+      },
+      "sellTotal": {
+        "amountMinor": 37700,
+        "currency": "EUR"
+      },
+      "marginTotal": {
+        "amountMinor": 4040,
+        "currency": "EUR"
+      }
+    },
+    {
+      "roomTypeId": "92cc8f8a-6885-59ca-beab-928235f34043",
+      "roomTypeName": "Superior Double",
+      "ratePlanId": "4466d64c-0b85-5d1f-98f4-80fab298fbb3",
+      "ratePlanCode": "NONREF",
+      "cancellationPolicy": "NON_REFUNDABLE",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 10,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "price": {
+            "amountMinor": 17820,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 15147,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 16965,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 1818,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "price": {
+            "amountMinor": 17820,
+            "currency": "EUR"
+          },
+          "net": {
+            "amountMinor": 15147,
+            "currency": "EUR"
+          },
+          "sell": {
+            "amountMinor": 16965,
+            "currency": "EUR"
+          },
+          "margin": {
+            "amountMinor": 1818,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "priceTotal": {
+        "amountMinor": 35640,
+        "currency": "EUR"
+      },
+      "netTotal": {
+        "amountMinor": 30294,
+        "currency": "EUR"
+      },
+      "sellTotal": {
+        "amountMinor": 33930,
+        "currency": "EUR"
+      },
+      "marginTotal": {
+        "amountMinor": 3636,
+        "currency": "EUR"
+      }
+    }
+  ]
+}

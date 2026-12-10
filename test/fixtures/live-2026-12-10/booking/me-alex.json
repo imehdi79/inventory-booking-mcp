@@ -1,0 +1,22 @@
+{
+  "userId": "376ab6f7-0623-589d-bb95-120ec58c19f2",
+  "name": "Alex Agent",
+  "email": "alex@bluefin.example",
+  "orgId": "ed7642bc-d1ef-5730-8024-4ba7faad5e94",
+  "orgName": "Bluefin Travel",
+  "orgKind": "agency",
+  "roles": [
+    {
+      "role": "agency_agent",
+      "scope": null
+    }
+  ],
+  "permissions": [
+    "availability.search",
+    "booking.confirm",
+    "booking.create",
+    "booking.read",
+    "demo.race",
+    "property.read"
+  ]
+}

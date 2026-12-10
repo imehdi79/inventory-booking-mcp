@@ -1,0 +1,29 @@
+{
+  "userId": "4317d11e-e6f9-55c9-9e2a-845fb96b75eb",
+  "name": "Ava Admin",
+  "email": "ava@kestrel.example",
+  "orgId": "df5ecfb7-bf97-5901-b1da-8db7315dc381",
+  "orgName": "Kestrel Supply Co.",
+  "orgKind": "company",
+  "roles": [
+    {
+      "role": "admin",
+      "scope": null
+    }
+  ],
+  "permissions": [
+    "demo.race",
+    "integrity.read",
+    "item.read",
+    "stock.adjust.approve",
+    "stock.adjust.request",
+    "stock.issue",
+    "stock.read",
+    "stock.receive",
+    "stock.reserve",
+    "transfer.cancel",
+    "transfer.receive",
+    "transfer.ship",
+    "valuation.read"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "property": {
+    "code": "LP",
+    "currency": "EUR",
+    "id": "0bd76735-1ff5-5470-bc5d-ca54a6a4a819",
+    "name": "Larkspur Pines",
+    "timeZone": "Europe/Vienna"
+  },
+  "roomTypes": [
+    {
+      "id": "cc8b46fc-5739-59e6-81cd-a4f531bfb4bc",
+      "propertyId": "0bd76735-1ff5-5470-bc5d-ca54a6a4a819",
+      "code": "CHL",
+      "name": "Chalet Suite",
+      "maxOccupancy": 5
+    },
+    {
+      "id": "7bc7511a-120d-5685-81ce-665b1a641506",
+      "propertyId": "0bd76735-1ff5-5470-bc5d-ca54a6a4a819",
+      "code": "STD",
+      "name": "Standard Double",
+      "maxOccupancy": 2
+    },
+    {
+      "id": "a6a35542-602a-59ae-94f4-62f7d0b6ccdd",
+      "propertyId": "0bd76735-1ff5-5470-bc5d-ca54a6a4a819",
+      "code": "SUP",
+      "name": "Superior Double",
+      "maxOccupancy": 2
+    }
+  ],
+  "ratePlans": [
+    {
+      "id": "a58b0dd5-b646-5f81-ac3e-d795823c6501",
+      "propertyId": "0bd76735-1ff5-5470-bc5d-ca54a6a4a819",
+      "code": "BAR",
+      "name": "Best Available Rate",
+      "cancellationPolicy": "FLEX_2D_FIRST_NIGHT",
+      "parentRatePlanId": null,
+      "derivedAdjustmentBps": null
+    },
+    {
+      "id": "c3ea90dc-4e40-5453-bfd2-94e108cd9d89",
+      "propertyId": "0bd76735-1ff5-5470-bc5d-ca54a6a4a819",
+      "code": "NONREF",
+      "name": "Non-refundable",
+      "cancellationPolicy": "NON_REFUNDABLE",
+      "parentRatePlanId": "a58b0dd5-b646-5f81-ac3e-d795823c6501",
+      "derivedAdjustmentBps": -1000
+    }
+  ]
+}

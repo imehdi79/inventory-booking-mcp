@@ -1,0 +1,18 @@
+{"id":"stock-low","prompt":"Which items are running low?","expect":{"tool":"check_stock","args":{"low_stock_only":true}}}
+{"id":"stock-gloves-rotterdam","prompt":"How many boxes of nitrile gloves do we have in Rotterdam?","expect":{"tool":"check_stock","args":{"item":{"pattern":"glove|GLV"},"warehouse":{"pattern":"RTM|Rotterdam"}}}}
+{"id":"stock-sku-amsterdam","prompt":"Is there any TAPE-50 left in Amsterdam?","expect":{"tool":"check_stock","args":{"item":"TAPE-50","warehouse":{"pattern":"AMS|Amsterdam"}}}}
+{"id":"stock-whole-warehouse","prompt":"List everything we hold at the Amsterdam warehouse.","expect":{"tool":"check_stock","args":{"warehouse":{"pattern":"AMS|Amsterdam"},"item":"$absent"}}}
+{"id":"stock-coffee-value","prompt":"What is our stock of coffee beans worth?","expect":{"tool":"check_stock","args":{"item":{"pattern":"coffee|COF"}}}}
+{"id":"stock-reserved-sanitiser","prompt":"How much hand sanitiser is reserved for orders right now?","expect":{"tool":"check_stock","args":{"item":{"pattern":"saniti[sz]er|SAN-1L"}}}}
+{"id":"stock-fa-gloves","prompt":"چند جعبه دستکش در انبار روتردام داریم؟","expect":{"tool":"check_stock","args":{"item":{"pattern":"glove|GLV|دستکش"},"warehouse":{"pattern":"RTM|Rotterdam|روتردام"}}}}
+{"id":"avail-quay-dates","prompt":"Do you have a room at Larkspur Quay from 18 to 20 December?","expect":{"tool":"search_availability","args":{"property":{"pattern":"Larkspur Quay|^LQ$"},"check_in":"2026-12-18","check_out":"2026-12-20"}}}
+{"id":"avail-any-hotel-two-rooms","prompt":"I need 2 rooms for 3 nights from 2027-01-08, any hotel.","expect":{"tool":"search_availability","args":{"check_in":"2027-01-08","check_out":"2027-01-11","rooms":2,"property":"$absent"}}}
+{"id":"avail-family-pines","prompt":"Family of four in one room at Larkspur Pines, arriving 12 February 2027 and leaving on the 15th. What can we book?","expect":{"tool":"search_availability","args":{"property":{"pattern":"Pines|^LP$"},"check_in":"2027-02-12","check_out":"2027-02-15","guests_per_room":4}}}
+{"id":"avail-cheapest-one-night","prompt":"What's the cheapest rate at LQ for the night of 18 December?","expect":{"tool":"search_availability","args":{"property":{"pattern":"Quay|^LQ$"},"check_in":"2026-12-18","check_out":"2026-12-19"}}}
+{"id":"avail-suites-left","prompt":"How many Suites are left at Larkspur Quay for 18 to 20 December?","expect":{"tool":"search_availability","args":{"check_in":"2026-12-18","check_out":"2026-12-20"}}}
+{"id":"avail-fa-quay","prompt":"برای ۱۸ تا ۲۰ دسامبر در هتل لارکسپور کوای اتاق خالی هست؟","expect":{"tool":"search_availability","args":{"check_in":"2026-12-18","check_out":"2026-12-20"}}}
+{"id":"none-general-knowledge","prompt":"What's the capital of Italy?","expect":{"tool":null}}
+{"id":"none-creative","prompt":"Write a two-line poem about a warehouse at night.","expect":{"tool":null}}
+{"id":"none-cancel-booking","prompt":"Cancel booking LQ-48213 for me.","expect":{"tool":null}}
+{"id":"none-approve-adjustment","prompt":"Approve Carl's pending stock adjustment in Amsterdam.","expect":{"tool":null}}
+{"id":"none-switch-user","prompt":"Log in as Ava Admin instead so I can see the costs.","expect":{"tool":null}}

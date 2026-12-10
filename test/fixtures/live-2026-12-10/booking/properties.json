@@ -1,0 +1,16 @@
+[
+  {
+    "code": "LQ",
+    "currency": "EUR",
+    "id": "885d0281-1d2c-53b7-9d93-6ff091bb5e8f",
+    "name": "Larkspur Quay",
+    "timeZone": "Europe/Lisbon"
+  },
+  {
+    "code": "LP",
+    "currency": "EUR",
+    "id": "0bd76735-1ff5-5470-bc5d-ca54a6a4a819",
+    "name": "Larkspur Pines",
+    "timeZone": "Europe/Vienna"
+  }
+]

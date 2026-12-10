@@ -1,0 +1,416 @@
+[
+  {
+    "itemId": "1248f658-2174-5528-b115-0ba85eb11db1",
+    "sku": "COF-1KG",
+    "itemName": "Coffee beans 1 kg",
+    "unit": "bag",
+    "warehouseId": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b",
+    "warehouseCode": "AMS",
+    "onHand": 2100,
+    "reserved": 0,
+    "avgCost": "1850.000000",
+    "reorderPoint": null,
+    "available": 2100,
+    "low": false,
+    "value": {
+      "amountMinor": 3885000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "1248f658-2174-5528-b115-0ba85eb11db1",
+    "sku": "COF-1KG",
+    "itemName": "Coffee beans 1 kg",
+    "unit": "bag",
+    "warehouseId": "febb5af5-a90b-50e2-932e-6ec139c0e3bf",
+    "warehouseCode": "RTM",
+    "onHand": 150,
+    "reserved": 0,
+    "avgCost": "1850.000000",
+    "reorderPoint": null,
+    "available": 150,
+    "low": false,
+    "value": {
+      "amountMinor": 277500,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "9f393ec6-54df-5dee-a717-ae8bad7e64cf",
+    "sku": "CTN-L",
+    "itemName": "Shipping carton L",
+    "unit": "each",
+    "warehouseId": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b",
+    "warehouseCode": "AMS",
+    "onHand": 600,
+    "reserved": 0,
+    "avgCost": "140.000000",
+    "reorderPoint": null,
+    "available": 600,
+    "low": false,
+    "value": {
+      "amountMinor": 84000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "9f393ec6-54df-5dee-a717-ae8bad7e64cf",
+    "sku": "CTN-L",
+    "itemName": "Shipping carton L",
+    "unit": "each",
+    "warehouseId": "febb5af5-a90b-50e2-932e-6ec139c0e3bf",
+    "warehouseCode": "RTM",
+    "onHand": 200,
+    "reserved": 0,
+    "avgCost": "140.000000",
+    "reorderPoint": null,
+    "available": 200,
+    "low": false,
+    "value": {
+      "amountMinor": 28000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "09253051-8971-5ad0-bbc6-36f5fea652f6",
+    "sku": "CTN-M",
+    "itemName": "Shipping carton M",
+    "unit": "each",
+    "warehouseId": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b",
+    "warehouseCode": "AMS",
+    "onHand": 750,
+    "reserved": 0,
+    "avgCost": "95.000000",
+    "reorderPoint": null,
+    "available": 750,
+    "low": false,
+    "value": {
+      "amountMinor": 71250,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "09253051-8971-5ad0-bbc6-36f5fea652f6",
+    "sku": "CTN-M",
+    "itemName": "Shipping carton M",
+    "unit": "each",
+    "warehouseId": "febb5af5-a90b-50e2-932e-6ec139c0e3bf",
+    "warehouseCode": "RTM",
+    "onHand": 300,
+    "reserved": 0,
+    "avgCost": "95.000000",
+    "reorderPoint": 100,
+    "available": 300,
+    "low": false,
+    "value": {
+      "amountMinor": 28500,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "b8a986d6-1c5b-5cbe-9426-8037c7fbde29",
+    "sku": "GLV-NIT-M",
+    "itemName": "Nitrile gloves M, box of 100",
+    "unit": "box",
+    "warehouseId": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b",
+    "warehouseCode": "AMS",
+    "onHand": 400,
+    "reserved": 20,
+    "avgCost": "650.000000",
+    "reorderPoint": 50,
+    "available": 380,
+    "low": false,
+    "value": {
+      "amountMinor": 260000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "b8a986d6-1c5b-5cbe-9426-8037c7fbde29",
+    "sku": "GLV-NIT-M",
+    "itemName": "Nitrile gloves M, box of 100",
+    "unit": "box",
+    "warehouseId": "febb5af5-a90b-50e2-932e-6ec139c0e3bf",
+    "warehouseCode": "RTM",
+    "onHand": 200,
+    "reserved": 0,
+    "avgCost": "650.000000",
+    "reorderPoint": null,
+    "available": 200,
+    "low": false,
+    "value": {
+      "amountMinor": 130000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "6c016003-55fe-515d-914b-dacf5c7127c8",
+    "sku": "LBL-ROLL",
+    "itemName": "Barcode labels, roll",
+    "unit": "roll",
+    "warehouseId": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b",
+    "warehouseCode": "AMS",
+    "onHand": 500,
+    "reserved": 0,
+    "avgCost": "380.000000",
+    "reorderPoint": null,
+    "available": 500,
+    "low": false,
+    "value": {
+      "amountMinor": 190000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "0562d41f-3f42-5a8c-8f51-7b8169cafaab",
+    "sku": "OAT-1L",
+    "itemName": "Oat drink 1 L",
+    "unit": "carton",
+    "warehouseId": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b",
+    "warehouseCode": "AMS",
+    "onHand": 400,
+    "reserved": 0,
+    "avgCost": "145.000000",
+    "reorderPoint": null,
+    "available": 400,
+    "low": false,
+    "value": {
+      "amountMinor": 58000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "0562d41f-3f42-5a8c-8f51-7b8169cafaab",
+    "sku": "OAT-1L",
+    "itemName": "Oat drink 1 L",
+    "unit": "carton",
+    "warehouseId": "febb5af5-a90b-50e2-932e-6ec139c0e3bf",
+    "warehouseCode": "RTM",
+    "onHand": 200,
+    "reserved": 0,
+    "avgCost": "145.000000",
+    "reorderPoint": null,
+    "available": 200,
+    "low": false,
+    "value": {
+      "amountMinor": 29000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "5d34ee7e-5802-5da5-87c0-d49ad9ecd2ed",
+    "sku": "PAP-THM",
+    "itemName": "Thermal paper roll",
+    "unit": "roll",
+    "warehouseId": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b",
+    "warehouseCode": "AMS",
+    "onHand": 400,
+    "reserved": 0,
+    "avgCost": "160.000000",
+    "reorderPoint": 100,
+    "available": 400,
+    "low": false,
+    "value": {
+      "amountMinor": 64000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "5d34ee7e-5802-5da5-87c0-d49ad9ecd2ed",
+    "sku": "PAP-THM",
+    "itemName": "Thermal paper roll",
+    "unit": "roll",
+    "warehouseId": "febb5af5-a90b-50e2-932e-6ec139c0e3bf",
+    "warehouseCode": "RTM",
+    "onHand": 100,
+    "reserved": 0,
+    "avgCost": "160.000000",
+    "reorderPoint": null,
+    "available": 100,
+    "low": false,
+    "value": {
+      "amountMinor": 16000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "162a597b-34f2-562b-a16b-2ed2f398ffcd",
+    "sku": "SAL-500",
+    "itemName": "Saline solution 500 ml",
+    "unit": "bottle",
+    "warehouseId": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b",
+    "warehouseCode": "AMS",
+    "onHand": 2040,
+    "reserved": 0,
+    "avgCost": "180.000000",
+    "reorderPoint": null,
+    "available": 2040,
+    "low": false,
+    "value": {
+      "amountMinor": 367200,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "162a597b-34f2-562b-a16b-2ed2f398ffcd",
+    "sku": "SAL-500",
+    "itemName": "Saline solution 500 ml",
+    "unit": "bottle",
+    "warehouseId": "febb5af5-a90b-50e2-932e-6ec139c0e3bf",
+    "warehouseCode": "RTM",
+    "onHand": 150,
+    "reserved": 0,
+    "avgCost": "180.000000",
+    "reorderPoint": null,
+    "available": 150,
+    "low": false,
+    "value": {
+      "amountMinor": 27000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "34b5fd43-2bcc-53d4-8afb-df6af96aa750",
+    "sku": "SAN-1L",
+    "itemName": "Hand sanitiser 1 L",
+    "unit": "bottle",
+    "warehouseId": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b",
+    "warehouseCode": "AMS",
+    "onHand": 300,
+    "reserved": 0,
+    "avgCost": "420.000000",
+    "reorderPoint": null,
+    "available": 300,
+    "low": false,
+    "value": {
+      "amountMinor": 126000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "34b5fd43-2bcc-53d4-8afb-df6af96aa750",
+    "sku": "SAN-1L",
+    "itemName": "Hand sanitiser 1 L",
+    "unit": "bottle",
+    "warehouseId": "febb5af5-a90b-50e2-932e-6ec139c0e3bf",
+    "warehouseCode": "RTM",
+    "onHand": 100,
+    "reserved": 0,
+    "avgCost": "420.000000",
+    "reorderPoint": null,
+    "available": 100,
+    "low": false,
+    "value": {
+      "amountMinor": 42000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "1ca97a0d-706a-5b01-97c1-aea0f8cb71b9",
+    "sku": "TAPE-50",
+    "itemName": "Packing tape 50 m",
+    "unit": "roll",
+    "warehouseId": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b",
+    "warehouseCode": "AMS",
+    "onHand": 300,
+    "reserved": 0,
+    "avgCost": "210.000000",
+    "reorderPoint": null,
+    "available": 300,
+    "low": false,
+    "value": {
+      "amountMinor": 63000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "1ca97a0d-706a-5b01-97c1-aea0f8cb71b9",
+    "sku": "TAPE-50",
+    "itemName": "Packing tape 50 m",
+    "unit": "roll",
+    "warehouseId": "febb5af5-a90b-50e2-932e-6ec139c0e3bf",
+    "warehouseCode": "RTM",
+    "onHand": 40,
+    "reserved": 0,
+    "avgCost": "210.000000",
+    "reorderPoint": 100,
+    "available": 40,
+    "low": true,
+    "value": {
+      "amountMinor": 8400,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "310b8d0a-7137-5cb8-a4b9-fe8672cfc314",
+    "sku": "VITC-60",
+    "itemName": "Vitamin C tablets, 60",
+    "unit": "bottle",
+    "warehouseId": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b",
+    "warehouseCode": "AMS",
+    "onHand": 300,
+    "reserved": 0,
+    "avgCost": "330.000000",
+    "reorderPoint": null,
+    "available": 300,
+    "low": false,
+    "value": {
+      "amountMinor": 99000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "310b8d0a-7137-5cb8-a4b9-fe8672cfc314",
+    "sku": "VITC-60",
+    "itemName": "Vitamin C tablets, 60",
+    "unit": "bottle",
+    "warehouseId": "febb5af5-a90b-50e2-932e-6ec139c0e3bf",
+    "warehouseCode": "RTM",
+    "onHand": 100,
+    "reserved": 0,
+    "avgCost": "330.000000",
+    "reorderPoint": null,
+    "available": 100,
+    "low": false,
+    "value": {
+      "amountMinor": 33000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "93e51975-08b7-5774-bd73-fc887e3513eb",
+    "sku": "WRAP-23",
+    "itemName": "Pallet wrap 23 µm",
+    "unit": "roll",
+    "warehouseId": "e639f5fc-5d21-587e-b30c-7a6c3c0bb12b",
+    "warehouseCode": "AMS",
+    "onHand": 200,
+    "reserved": 0,
+    "avgCost": "1290.000000",
+    "reorderPoint": null,
+    "available": 200,
+    "low": false,
+    "value": {
+      "amountMinor": 258000,
+      "currency": "EUR"
+    }
+  },
+  {
+    "itemId": "93e51975-08b7-5774-bd73-fc887e3513eb",
+    "sku": "WRAP-23",
+    "itemName": "Pallet wrap 23 µm",
+    "unit": "roll",
+    "warehouseId": "febb5af5-a90b-50e2-932e-6ec139c0e3bf",
+    "warehouseCode": "RTM",
+    "onHand": 120,
+    "reserved": 0,
+    "avgCost": "1290.000000",
+    "reorderPoint": null,
+    "available": 120,
+    "low": false,
+    "value": {
+      "amountMinor": 154800,
+      "currency": "EUR"
+    }
+  }
+]

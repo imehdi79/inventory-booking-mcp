@@ -1,0 +1,86 @@
+[
+  {
+    "id": "376ab6f7-0623-589d-bb95-120ec58c19f2",
+    "name": "Alex Agent",
+    "email": "alex@bluefin.example",
+    "orgName": "Bluefin Travel",
+    "orgKind": "agency",
+    "roles": [
+      "agency_agent"
+    ],
+    "can": "Searches and books; sees the sell price.",
+    "cannot": "No net or margin; cannot cancel."
+  },
+  {
+    "id": "14c6188d-9438-5210-93f7-1d5506caaf8c",
+    "name": "Maya Manager",
+    "email": "maya@bluefin.example",
+    "orgName": "Bluefin Travel",
+    "orgKind": "agency",
+    "roles": [
+      "agency_manager"
+    ],
+    "can": "Books and cancels; sees net, sell and margin.",
+    "cannot": "Cannot edit hotel ARI."
+  },
+  {
+    "id": "ec906bbf-9a5a-51ae-9c6f-b70026015ec3",
+    "name": "Olga Admin",
+    "email": "olga@corvid.example",
+    "orgName": "Corvid Inns",
+    "orgKind": "hotel_group",
+    "roles": [
+      "hotel_admin"
+    ],
+    "can": "Everything for Corvid.",
+    "cannot": "Sees nothing of Larkspur."
+  },
+  {
+    "id": "42fa03bf-608f-52ba-9c00-f1a81d82ab2a",
+    "name": "Fiona Desk",
+    "email": "fiona@larkspur.example",
+    "orgName": "Larkspur Hotel Group",
+    "orgKind": "hotel_group",
+    "roles": [
+      "front_desk"
+    ],
+    "can": "Sees bookings and guests.",
+    "cannot": "No money fields at all; cannot edit ARI."
+  },
+  {
+    "id": "a687a279-a73e-52f9-99b0-57eeec7d2a28",
+    "name": "Hana Admin",
+    "email": "hana@larkspur.example",
+    "orgName": "Larkspur Hotel Group",
+    "orgKind": "hotel_group",
+    "roles": [
+      "hotel_admin"
+    ],
+    "can": "Everything for Larkspur, incl. cancelling bookings.",
+    "cannot": "Never sees agency sell prices or margins."
+  },
+  {
+    "id": "fdd420bb-0215-51b2-977c-7ffa7b2657db",
+    "name": "Rafael Revenue",
+    "email": "rafael@larkspur.example",
+    "orgName": "Larkspur Hotel Group",
+    "orgKind": "hotel_group",
+    "roles": [
+      "revenue_manager"
+    ],
+    "can": "ARI, contracts and allotments; sees net.",
+    "cannot": "Cannot cancel bookings; no sell or margin."
+  },
+  {
+    "id": "1cdbacf2-1edd-5bfd-aa0b-d6d1dc3ae5d8",
+    "name": "Theo Manager",
+    "email": "theo@wanderlark.example",
+    "orgName": "Wanderlark Tours",
+    "orgKind": "agency",
+    "roles": [
+      "agency_manager"
+    ],
+    "can": "Books from free sale only.",
+    "cannot": "Cannot see Bluefin’s contract or allotment."
+  }
+]

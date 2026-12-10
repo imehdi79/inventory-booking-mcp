@@ -1,0 +1,184 @@
+{
+  "options": [
+    {
+      "roomTypeId": "cc8b46fc-5739-59e6-81cd-a4f531bfb4bc",
+      "roomTypeName": "Chalet Suite",
+      "ratePlanId": "a58b0dd5-b646-5f81-ac3e-d795823c6501",
+      "ratePlanCode": "BAR",
+      "cancellationPolicy": "FLEX_2D_FIRST_NIGHT",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 2,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "sell": {
+            "amountMinor": 41126,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "sell": {
+            "amountMinor": 41126,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "sellTotal": {
+        "amountMinor": 82252,
+        "currency": "EUR"
+      }
+    },
+    {
+      "roomTypeId": "cc8b46fc-5739-59e6-81cd-a4f531bfb4bc",
+      "roomTypeName": "Chalet Suite",
+      "ratePlanId": "c3ea90dc-4e40-5453-bfd2-94e108cd9d89",
+      "ratePlanCode": "NONREF",
+      "cancellationPolicy": "NON_REFUNDABLE",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 2,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "sell": {
+            "amountMinor": 37014,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "sell": {
+            "amountMinor": 37014,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "sellTotal": {
+        "amountMinor": 74028,
+        "currency": "EUR"
+      }
+    },
+    {
+      "roomTypeId": "7bc7511a-120d-5685-81ce-665b1a641506",
+      "roomTypeName": "Standard Double",
+      "ratePlanId": "a58b0dd5-b646-5f81-ac3e-d795823c6501",
+      "ratePlanCode": "BAR",
+      "cancellationPolicy": "FLEX_2D_FIRST_NIGHT",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 15,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "sell": {
+            "amountMinor": 13306,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "sell": {
+            "amountMinor": 13306,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "sellTotal": {
+        "amountMinor": 26612,
+        "currency": "EUR"
+      }
+    },
+    {
+      "roomTypeId": "7bc7511a-120d-5685-81ce-665b1a641506",
+      "roomTypeName": "Standard Double",
+      "ratePlanId": "c3ea90dc-4e40-5453-bfd2-94e108cd9d89",
+      "ratePlanCode": "NONREF",
+      "cancellationPolicy": "NON_REFUNDABLE",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 15,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "sell": {
+            "amountMinor": 11975,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "sell": {
+            "amountMinor": 11975,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "sellTotal": {
+        "amountMinor": 23950,
+        "currency": "EUR"
+      }
+    },
+    {
+      "roomTypeId": "a6a35542-602a-59ae-94f4-62f7d0b6ccdd",
+      "roomTypeName": "Superior Double",
+      "ratePlanId": "a58b0dd5-b646-5f81-ac3e-d795823c6501",
+      "ratePlanCode": "BAR",
+      "cancellationPolicy": "FLEX_2D_FIRST_NIGHT",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 8,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "sell": {
+            "amountMinor": 18144,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "sell": {
+            "amountMinor": 18144,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "sellTotal": {
+        "amountMinor": 36288,
+        "currency": "EUR"
+      }
+    },
+    {
+      "roomTypeId": "a6a35542-602a-59ae-94f4-62f7d0b6ccdd",
+      "roomTypeName": "Superior Double",
+      "ratePlanId": "c3ea90dc-4e40-5453-bfd2-94e108cd9d89",
+      "ratePlanCode": "NONREF",
+      "cancellationPolicy": "NON_REFUNDABLE",
+      "bookable": true,
+      "reasons": [],
+      "roomsLeft": 8,
+      "nights": [
+        {
+          "night": "2026-12-18",
+          "sell": {
+            "amountMinor": 16330,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2026-12-19",
+          "sell": {
+            "amountMinor": 16330,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "sellTotal": {
+        "amountMinor": 32660,
+        "currency": "EUR"
+      }
+    }
+  ]
+}

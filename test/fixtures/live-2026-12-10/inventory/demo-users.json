@@ -1,0 +1,86 @@
+[
+  {
+    "id": "4fca71cb-9466-5186-bcac-5bd568e99c33",
+    "name": "Bram Admin",
+    "email": "bram@brindlewood.example",
+    "orgName": "Brindlewood Traders",
+    "orgKind": "company",
+    "roles": [
+      "admin"
+    ],
+    "can": "Everything in Brindlewood.",
+    "cannot": "Sees nothing of Kestrel."
+  },
+  {
+    "id": "512cead2-e425-566e-8b5b-9ab1b0934184",
+    "name": "Aude Auditor",
+    "email": "aude@kestrel.example",
+    "orgName": "Kestrel Supply Co.",
+    "orgKind": "company",
+    "roles": [
+      "auditor"
+    ],
+    "can": "Reads everything incl. costs, ledger and integrity.",
+    "cannot": "Can't change anything."
+  },
+  {
+    "id": "4317d11e-e6f9-55c9-9e2a-845fb96b75eb",
+    "name": "Ava Admin",
+    "email": "ava@kestrel.example",
+    "orgName": "Kestrel Supply Co.",
+    "orgKind": "company",
+    "roles": [
+      "admin"
+    ],
+    "can": "Everything, incl. valuation and integrity.",
+    "cannot": "Can't approve her own large adjustments."
+  },
+  {
+    "id": "e060afe2-8b77-51e4-8ceb-cedfda55bb53",
+    "name": "Carl Clerk",
+    "email": "carl@kestrel.example",
+    "orgName": "Kestrel Supply Co.",
+    "orgKind": "company",
+    "roles": [
+      "clerk"
+    ],
+    "can": "Receive, issue, transfer, request adjustments in Amsterdam.",
+    "cannot": "Never sees costs; can't approve."
+  },
+  {
+    "id": "5ec8c9a1-b2cd-53bd-a796-cf6e4577a99f",
+    "name": "Marco Manager",
+    "email": "marco@kestrel.example",
+    "orgName": "Kestrel Supply Co.",
+    "orgKind": "company",
+    "roles": [
+      "warehouse_manager"
+    ],
+    "can": "All stock ops in Amsterdam, approves others' adjustments.",
+    "cannot": "Nothing in Rotterdam; no valuation."
+  },
+  {
+    "id": "7b9b23d7-d9d3-5a0c-826b-6382deeee715",
+    "name": "Rosa Manager",
+    "email": "rosa@kestrel.example",
+    "orgName": "Kestrel Supply Co.",
+    "orgKind": "company",
+    "roles": [
+      "warehouse_manager"
+    ],
+    "can": "All stock ops in Rotterdam.",
+    "cannot": "Nothing in Amsterdam; no valuation."
+  },
+  {
+    "id": "e26060d4-349e-54e7-ad54-e0fe6f0e8979",
+    "name": "Sam Sales",
+    "email": "sam@kestrel.example",
+    "orgName": "Kestrel Supply Co.",
+    "orgKind": "company",
+    "roles": [
+      "sales"
+    ],
+    "can": "Reserve, fulfil and release stock.",
+    "cannot": "No costs; no other stock moves."
+  }
+]

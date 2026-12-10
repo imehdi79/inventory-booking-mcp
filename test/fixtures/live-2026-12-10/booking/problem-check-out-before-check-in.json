@@ -1,0 +1,13 @@
+{
+  "code": "VALIDATION_FAILED",
+  "errors": [
+    {
+      "message": "checkOut must be after checkIn",
+      "path": "checkOut"
+    }
+  ],
+  "instance": "/availability",
+  "status": 400,
+  "title": "Validation failed",
+  "type": "https://github.com/imehdi79/resume_projects/blob/main/docs/errors.md#validation_failed"
+}
