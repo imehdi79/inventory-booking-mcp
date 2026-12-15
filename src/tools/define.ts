@@ -16,6 +16,16 @@ export interface ToolResult<Output> {
   text: string;
 }
 
+type HintName = 'readOnlyHint' | 'destructiveHint' | 'idempotentHint' | 'openWorldHint';
+
+/**
+ * The four behaviour hints, all required. A hint left out falls back to the MCP default
+ * (destructiveHint: true, openWorldHint: true), so a read-only tool would look like a
+ * destructive write to clients and scanners. A read-only tool can't also be destructive.
+ */
+export type ToolHints = Required<Pick<ToolAnnotations, HintName>> &
+  ({ readOnlyHint: true; destructiveHint: false } | { readOnlyHint: false });
+
 /**
  * One MCP tool. Every tool in src/tools/ is a ToolDefinition so tests, the tool-design lint
  * (test/tool-design.test.ts) and the evals (evals/run.ts) can all inspect the same object.
@@ -29,7 +39,7 @@ export interface ToolDefinition<
   description: string;
   inputSchema: Input;
   outputSchema: Output;
-  annotations: ToolAnnotations;
+  annotations: ToolHints;
   run(input: z.output<Input>, deps: ToolDeps): Promise<ToolResult<z.output<Output>>>;
 }
 
@@ -55,7 +65,8 @@ export function registerTool(server: McpServer, tool: ToolDefinition, deps: Tool
       description: tool.description,
       inputSchema: tool.inputSchema,
       outputSchema: tool.outputSchema,
-      annotations: tool.annotations,
+      // annotations.title too: clients on protocol versions before 2025-06-18 only read that one.
+      annotations: { title: tool.title, ...tool.annotations },
     },
     // Errors thrown here (EngineError, ToolInputError, ...) reach the model as an isError result
     // with the error message, which is why every message is written for the model.

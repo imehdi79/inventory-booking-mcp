@@ -144,7 +144,14 @@ export const searchAvailability = defineTool({
     'Prices are those the configured user may see; an agency agent sees sell prices.',
   inputSchema: Input,
   outputSchema: Output,
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+  // run() only reads (GET /properties, /availability; the client's login POST changes no data):
+  // nothing is held or booked, so a repeat is harmless. Open world: it calls the booking engine.
+  annotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: true,
+  },
 
   async run(input, { booking }) {
     const [me, properties] = await Promise.all([booking.whoAmI(), booking.properties()]);

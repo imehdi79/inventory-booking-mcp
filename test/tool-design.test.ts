@@ -26,6 +26,8 @@ const VERBS = [
 const IDENTITY_INPUTS =
   /^(user|user_id|email|role|roles|token|password|api_key|as_user|act_as|acting_as|tenant|org|org_id|demo_user)$/;
 const MAX_TOOLS = 15;
+/** Left out, a hint falls back to the MCP default (destructive, open world), so all are set. */
+const HINTS = ['readOnlyHint', 'destructiveHint', 'idempotentHint', 'openWorldHint'] as const;
 
 // Listed at collection time so every tool gets its own block of tests.
 const session = await connect();
@@ -69,13 +71,13 @@ describe('tool design', () => {
       }
     });
 
-    it('declares an output schema and whether it changes anything', () => {
+    it('declares an output schema and all four behaviour hints', () => {
       expect(tool.outputSchema?.type).toBe('object');
-      expect(typeof tool.annotations?.readOnlyHint).toBe('boolean');
-      if (tool.annotations?.readOnlyHint === false) {
-        expect(typeof tool.annotations.destructiveHint).toBe('boolean');
-        expect(typeof tool.annotations.idempotentHint).toBe('boolean');
+      for (const hint of HINTS) {
+        expect(typeof tool.annotations?.[hint], `${name}.annotations.${hint}`).toBe('boolean');
       }
+      if (tool.annotations?.readOnlyHint) expect(tool.annotations.destructiveHint).toBe(false);
+      expect(tool.annotations?.title).toBe(tool.title);
     });
 
     it('is documented in the README tools table', () => {

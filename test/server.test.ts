@@ -36,4 +36,21 @@ describe('server', () => {
 
     expect(tools.map((t) => t.name)).toEqual(['check_stock', 'search_availability']);
   });
+
+  it('declares what each tool does to the engines', async () => {
+    session = await connect();
+    const { tools } = await session.client.listTools();
+    // Both only read from an external engine: never destructive, safe to repeat.
+    const readOnly = {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: true,
+    };
+
+    expect(Object.fromEntries(tools.map((t) => [t.name, t.annotations]))).toEqual({
+      check_stock: { title: 'Check stock', ...readOnly },
+      search_availability: { title: 'Search hotel availability', ...readOnly },
+    });
+  });
 });
