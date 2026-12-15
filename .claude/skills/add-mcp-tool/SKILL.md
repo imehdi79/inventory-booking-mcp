@@ -40,8 +40,8 @@ Check: `pnpm typecheck`.
 3. Output: include `acting_as` (use `describeUser`), cap long lists and say so in `note`.
 4. Text: one summary line, then `markdownTable` from `src/format.ts`.
 5. Unknown names: throw `ToolInputError` listing the valid options.
-6. Annotations: `readOnlyHint` always; write tools also `destructiveHint` and `idempotentHint`;
-   `openWorldHint: true`.
+6. Annotations: all four hints, matching what `run` does: `readOnlyHint`, `destructiveHint`
+   (`false` for read-only tools), `idempotentHint` and `openWorldHint: true`.
 7. Register it in `src/tools/index.ts`.
 
 Check: `pnpm test test/tool-design.test.ts` passes for the new tool (it fails until step 7 below

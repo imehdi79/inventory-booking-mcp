@@ -63,7 +63,10 @@ An error message says what happened and what to try next.
 
 ## 7. Annotations are explicit
 
-- `readOnlyHint` on every tool. Write tools also set `destructiveHint` and `idempotentHint`. **(checked)**
+- Every tool sets all four hints, `readOnlyHint`, `destructiveHint`, `idempotentHint` and
+  `openWorldHint`, to match what its handler does. A hint left out falls back to the MCP default
+  (`destructiveHint: true`), so a read-only tool would look destructive. A read-only tool sets
+  `destructiveHint: false`. **(checked, and enforced by the `ToolHints` type)**
 - `openWorldHint: true`: every tool talks to an external system.
 
 ## 8. Write tools (next)

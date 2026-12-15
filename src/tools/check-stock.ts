@@ -67,7 +67,14 @@ export const checkStock = defineTool({
     'configured user may see them.',
   inputSchema: Input,
   outputSchema: Output,
-  annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: true },
+  // run() only reads (GET /warehouses, /stock; the client's login POST changes no data), so it
+  // destroys nothing and a repeat is harmless. Open world: it calls the external inventory engine.
+  annotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: true,
+  },
 
   async run(input, { inventory }) {
     const [me, warehouse] = await Promise.all([

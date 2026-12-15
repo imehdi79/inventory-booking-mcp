@@ -26,6 +26,13 @@ hooks, a tool-design lint and tool-selection evals. See [How AI is used in this 
 Both take the words people use (warehouse and hotel names or codes, SKUs or parts of item names)
 and resolve IDs themselves. Write tools are next; see the [roadmap](#roadmap).
 
+Each tool sets all four MCP annotations, so clients can tell what it does before calling it:
+
+- `check_stock`: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`,
+  `openWorldHint: true`. It only reads stock from the inventory engine.
+- `search_availability`: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`,
+  `openWorldHint: true`. It only reads rooms and prices from the booking engine; nothing is held.
+
 What the model receives for "is there a room at Larkspur Quay for the night of 18 December?":
 
 ```text
