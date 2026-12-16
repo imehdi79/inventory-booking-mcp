@@ -13,7 +13,21 @@ describe('loadConfig', () => {
         baseUrl: 'https://booking-api.mehdify.com',
         auth: { kind: 'demo', email: 'alex@bluefin.example' },
       },
+      bookingWrites: { enabled: false },
     });
+  });
+
+  it('enables the booking write tools only when the operator asks, with a payment token', () => {
+    expect(loadConfig({ BOOKING_PAYMENT_TOKEN: 'tok_ok' }).bookingWrites).toEqual({
+      enabled: false,
+    });
+    expect(
+      loadConfig({ BOOKING_WRITES: 'enabled', BOOKING_PAYMENT_TOKEN: 'tok_ok' }).bookingWrites,
+    ).toEqual({ enabled: true, paymentToken: 'tok_ok' });
+    expect(() => loadConfig({ BOOKING_WRITES: 'enabled' })).toThrow(
+      /BOOKING_WRITES=enabled needs BOOKING_PAYMENT_TOKEN/,
+    );
+    expect(() => loadConfig({ BOOKING_WRITES: 'yes' })).toThrow(/BOOKING_WRITES/);
   });
 
   it('uses password login only when a password is set, and treats "" as unset', () => {

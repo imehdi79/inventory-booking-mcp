@@ -1,0 +1,22 @@
+{
+  "user": "alex",
+  "request": {
+    "method": "POST",
+    "path": "/bookings/86ca455f-d184-4d92-9081-ddfd3c35bc02/confirm",
+    "body": {
+      "paymentToken": "tok_timeout"
+    }
+  },
+  "response": {
+    "status": 504,
+    "replayed": false,
+    "body": {
+      "type": "https://github.com/imehdi79/resume_projects/blob/main/docs/errors.md#payment_timeout",
+      "title": "Payment timeout",
+      "status": 504,
+      "code": "PAYMENT_TIMEOUT",
+      "instance": "/bookings/86ca455f-d184-4d92-9081-ddfd3c35bc02/confirm",
+      "stack": "AppError: Payment timeout\n    at PaymentProvider.chargeNow (file:///home/claude/inventory-booking-engines/apps/booking-api/dist/payments/payment-provider.js:52:19)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async PaymentProvider.charge (file:///home/claude/inventory-booking-engines/apps/booking-api/dist/payments/payment-provider.js:25:20)\n    at async BookingService.confirm (file:///home/claude/inventory-booking-engines/apps/booking-api/dist/bookings/booking.service.js:246:30)\n    at async file:///home/claude/inventory-booking-engines/node_modules/.pnpm/@nestjs+core@12.6.3_@nestjs+common@12.6.3_reflect-metadata@0.2.2_rxjs@7.8.2__@nestjs+pl_1156b16e735556f5212cc9ecf8eb2f44/node_modules/@nestjs/core/router/router-execution-context.js:88:48"
+    }
+  }
+}

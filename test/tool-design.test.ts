@@ -29,8 +29,9 @@ const MAX_TOOLS = 15;
 /** Left out, a hint falls back to the MCP default (destructive, open world), so all are set. */
 const HINTS = ['readOnlyHint', 'destructiveHint', 'idempotentHint', 'openWorldHint'] as const;
 
-// Listed at collection time so every tool gets its own block of tests.
-const session = await connect();
+// Listed at collection time so every tool gets its own block of tests. The write tools are on,
+// so the rules cover every tool the server can expose, not only the default read-only set.
+const session = await connect({}, { paymentToken: 'tok_ok' });
 const { tools } = await session.client.listTools();
 await session.close();
 

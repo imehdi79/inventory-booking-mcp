@@ -43,8 +43,15 @@ export interface ToolResultPart {
 
 export type Message =
   | { role: 'user'; content: string }
-  | { role: 'assistant'; parts: (TextPart | ToolCallPart)[] }
+  | { role: 'assistant'; parts: (TextPart | ToolCallPart)[]; providerState?: ProviderState }
   | { role: 'tool'; results: ToolResultPart[] };
+
+/** Opaque per-provider replay state; only the provider that wrote it reads it. */
+export interface ProviderState {
+  provider: string;
+  model: string;
+  content: unknown;
+}
 
 export interface Usage {
   inputTokens: number;
@@ -73,6 +80,8 @@ export interface CompletionResponse {
   usage: Usage;
   /** The model id the provider actually used, for pricing and logs. */
   model: string;
+  /** Provider-native content to replay unchanged next request (Claude thinking blocks). */
+  providerState?: ProviderState;
 }
 
 /** One LLM backend. Swappable with LLM_PROVIDER; see src/providers/. */
@@ -168,4 +177,17 @@ export interface TurnResult {
   /** Set when a booking was confirmed in this turn. */
   confirmedBookingRef: string | null;
   trace: TurnTrace;
+}
+
+/** One person turn: a typed message, a press of a UI button, or both. */
+export interface TurnInput {
+  sessionId: string;
+  message?: string;
+  action?: UserAction;
+  signal?: AbortSignal;
+}
+
+/** What the HTTP API and the CLI call. The agent loop implements it. */
+export interface Assistant {
+  handleTurn(input: TurnInput): Promise<TurnResult>;
 }

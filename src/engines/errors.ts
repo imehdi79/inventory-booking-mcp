@@ -1,3 +1,4 @@
+import { restrictionReason } from '../format.js';
 import type { Problem } from './schemas.js';
 
 export type EngineName = 'inventory' | 'booking';
@@ -81,6 +82,45 @@ function describe(
       );
     case 'NOT_FOUND':
       return `Not found in the ${engine} engine, or hidden from ${who}.`;
+    case 'REQUEST_IN_PROGRESS':
+      return (
+        `The ${engine} engine is still working on this same request (REQUEST_IN_PROGRESS). ` +
+        `Wait a few seconds and repeat the call unchanged; it will not run twice.`
+      );
+    case 'IDEMPOTENCY_KEY_REUSED':
+      return (
+        `The ${engine} engine already received this operation with different details ` +
+        `(IDEMPOTENCY_KEY_REUSED), so it did nothing. Check the details and ask the server operator.`
+      );
+    case 'NO_AVAILABILITY':
+      return (
+        `Not enough rooms are left on every night of this stay (NO_AVAILABILITY). Nothing was held. ` +
+        `Search availability again and pick other dates, another room type or fewer rooms.`
+      );
+    case 'RESTRICTION_VIOLATED':
+      return `The hotel does not sell this stay (RESTRICTION_VIOLATED): ${
+        problem.reasons?.map(restrictionReason).join('; ') ?? problem.detail ?? problem.title
+      }. Nothing was held. Search availability for dates or rooms that are bookable.`;
+    case 'HOLD_EXPIRED':
+      return (
+        `The hold ran out before it was confirmed (HOLD_EXPIRED). Nothing was charged and the ` +
+        `rooms are released. Make a new hold, then confirm that one.`
+      );
+    case 'INVALID_TRANSITION':
+      return `The booking is not in a state that allows this (INVALID_TRANSITION)${
+        problem.detail ? `: ${problem.detail}` : ''
+      }. Nothing was changed or charged.`;
+    case 'PAYMENT_DECLINED':
+      return (
+        `The payment was declined (PAYMENT_DECLINED). Nothing was charged; the hold stays until it ` +
+        `expires. The payment method is set by the server operator and can't be changed from a ` +
+        `tool call, so tell the user.`
+      );
+    case 'PAYMENT_TIMEOUT':
+      return (
+        `The payment provider did not answer in time (PAYMENT_TIMEOUT); the charge may have gone ` +
+        `through. Repeat the same call: it is safe and charges at most once.`
+      );
     default:
       return `The ${engine} engine refused the request: ${problem.title} (${problem.code})${
         problem.detail ? `. ${problem.detail}` : ''

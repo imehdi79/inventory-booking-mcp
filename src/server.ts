@@ -28,11 +28,18 @@ export function createDeps(config: Config, fetchImpl?: FetchLike): ToolDeps {
     });
   return {
     inventory: new InventoryApi(client('inventory')),
-    booking: new BookingApi(client('booking')),
+    booking: new BookingApi(client('booking'), {
+      paymentToken: config.bookingWrites.enabled ? config.bookingWrites.paymentToken : undefined,
+    }),
   };
 }
 
-export function createServer(deps: ToolDeps): McpServer {
+export interface ServerOptions {
+  /** Register hold_room and confirm_booking. The operator's choice (BOOKING_WRITES); off by default. */
+  bookingWrites?: boolean;
+}
+
+export function createServer(deps: ToolDeps, opts: ServerOptions = {}): McpServer {
   const server = new McpServer(
     { name: 'inventory-booking-mcp', version: VERSION },
     {
@@ -41,6 +48,6 @@ export function createServer(deps: ToolDeps): McpServer {
       logger: { warn: (...args: unknown[]) => console.error(...args) },
     },
   );
-  registerTools(server, deps);
+  registerTools(server, deps, { writes: opts.bookingWrites === true });
   return server;
 }

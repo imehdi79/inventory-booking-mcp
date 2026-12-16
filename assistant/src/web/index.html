@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Booking assistant</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top">
+        <div>
+          <h1>Booking assistant</h1>
+          <p class="subtitle">
+            Ask for a room in plain words. Nothing is booked until you confirm.
+          </p>
+        </div>
+        <button type="button" id="new-chat" class="ghost">New chat</button>
+      </header>
+
+      <main
+        id="messages"
+        class="messages"
+        aria-live="polite"
+        aria-relevant="additions"
+        aria-label="Conversation"
+      >
+        <div class="empty" id="empty">
+          <p>Try:</p>
+          <ul>
+            <li>A double room for two next Friday, two nights, under 120 euros</li>
+            <li>Ein Einzelzimmer vom 3. bis 5. März</li>
+            <li dir="rtl" lang="fa">یک اتاق دو نفره برای آخر هفته</li>
+          </ul>
+        </div>
+      </main>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <label for="input" class="visually-hidden">Your message</label>
+        <textarea
+          id="input"
+          name="message"
+          rows="1"
+          dir="auto"
+          maxlength="4000"
+          placeholder="Write a message…"
+          required
+        ></textarea>
+        <button type="submit" id="send" class="primary">Send</button>
+      </form>
+      <p id="status" class="status" role="status"></p>
+    </div>
+  </body>
+</html>

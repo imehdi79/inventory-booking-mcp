@@ -1,0 +1,27 @@
+{
+  "user": "fiona",
+  "request": {
+    "method": "POST",
+    "path": "/bookings",
+    "body": {
+      "propertyId": "885d0281-1d2c-53b7-9d93-6ff091bb5e8f",
+      "roomTypeId": "92cc8f8a-6885-59ca-beab-928235f34043",
+      "ratePlanId": "fee9d625-79f2-5ea9-86aa-0fa70b7846f2",
+      "checkIn": "2027-01-12",
+      "checkOut": "2027-01-14",
+      "rooms": 1,
+      "guestName": "Marta Silva"
+    }
+  },
+  "response": {
+    "status": 403,
+    "replayed": false,
+    "body": {
+      "type": "https://github.com/imehdi79/resume_projects/blob/main/docs/errors.md#forbidden",
+      "title": "Forbidden",
+      "status": 403,
+      "code": "FORBIDDEN",
+      "instance": "/bookings"
+    }
+  }
+}

@@ -18,13 +18,24 @@ hooks, a tool-design lint and tool-selection evals. See [How AI is used in this 
 
 ## Tools
 
-| Tool                  | Answers questions like                                           | Engine        | Read-only |
-| --------------------- | ---------------------------------------------------------------- | ------------- | --------- |
-| `check_stock`         | "How many gloves are in Rotterdam?", "What is running low?"      | ERP inventory | yes       |
-| `search_availability` | "Any room at Larkspur Quay from 18 to 20 December for 3 people?" | Hotel booking | yes       |
+| Tool                  | Answers questions like                                                        | Engine        | Read-only                                                                    |
+| --------------------- | ----------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------- |
+| `check_stock`         | "How many gloves are in Rotterdam?", "What is running low?"                   | ERP inventory | yes                                                                          |
+| `search_availability` | "Any room at Larkspur Quay from 18 to 20 December for 3 people?"              | Hotel booking | yes                                                                          |
+| `hold_room`           | "Hold a Superior Double at Larkspur Quay, 12 to 14 January, for Giulia Rossi" | Hotel booking | no: holds rooms, charges nothing; only with `BOOKING_WRITES=enabled`         |
+| `confirm_booking`     | "Yes, confirm BK-GC2MAK"                                                      | Hotel booking | no: charges the configured payment token; only with `BOOKING_WRITES=enabled` |
 
-Both take the words people use (warehouse and hotel names or codes, SKUs or parts of item names)
-and resolve IDs themselves. Write tools are next; see the [roadmap](#roadmap).
+They take the words people use (warehouse, hotel, room type and rate plan names or codes, SKUs or
+parts of item names) and resolve IDs themselves.
+
+The two booking write tools are off unless the operator sets `BOOKING_WRITES=enabled`, so the
+default server, and anyone pointing it at the shared live demo, stays read-only. They follow the
+engine's own two steps: `hold_room` makes a hold that lapses after about 10 minutes and says what
+confirming will charge; `confirm_booking` takes only the booking reference and charges the token
+in `BOOKING_PAYMENT_TOKEN`, which is configuration and never a tool input. Both derive their
+`Idempotency-Key` from the request (never from the model), so a repeated call returns the same
+hold, and a retry after a payment timeout charges once. An app that puts these tools in front of
+people should also make sure a person said yes before `confirm_booking` runs.
 
 Each tool sets all four MCP annotations, so clients can tell what it does before calling it:
 
@@ -32,6 +43,9 @@ Each tool sets all four MCP annotations, so clients can tell what it does before
   `openWorldHint: true`. It only reads stock from the inventory engine.
 - `search_availability`: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`,
   `openWorldHint: true`. It only reads rooms and prices from the booking engine; nothing is held.
+- `hold_room`, `confirm_booking`: `readOnlyHint: false`, `destructiveHint: false`,
+  `idempotentHint: true`, `openWorldHint: true`. They create a hold and confirm it; they remove
+  nothing, and repeating a call returns the first result instead of acting twice.
 
 What the model receives for "is there a room at Larkspur Quay for the night of 18 December?":
 
@@ -90,14 +104,16 @@ next weekend."
 
 All settings are optional environment variables (see [.env.example](.env.example)).
 
-| Variable                                 | Default                             | Meaning                                            |
-| ---------------------------------------- | ----------------------------------- | -------------------------------------------------- |
-| `INVENTORY_API_URL`                      | `https://inventory-api.mehdify.com` | Inventory engine base URL                          |
-| `BOOKING_API_URL`                        | `https://booking-api.mehdify.com`   | Booking engine base URL                            |
-| `INVENTORY_USER`                         | `carl@kestrel.example`              | Who the agent is in the inventory engine           |
-| `BOOKING_USER`                           | `alex@bluefin.example`              | Who the agent is in the booking engine             |
-| `INVENTORY_PASSWORD`, `BOOKING_PASSWORD` | unset                               | Unset: passwordless demo login. Set: `/auth/login` |
-| `REQUEST_TIMEOUT_MS`                     | `10000`                             | Timeout per engine request                         |
+| Variable                                 | Default                             | Meaning                                                                                                       |
+| ---------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `INVENTORY_API_URL`                      | `https://inventory-api.mehdify.com` | Inventory engine base URL                                                                                     |
+| `BOOKING_API_URL`                        | `https://booking-api.mehdify.com`   | Booking engine base URL                                                                                       |
+| `INVENTORY_USER`                         | `carl@kestrel.example`              | Who the agent is in the inventory engine                                                                      |
+| `BOOKING_USER`                           | `alex@bluefin.example`              | Who the agent is in the booking engine                                                                        |
+| `INVENTORY_PASSWORD`, `BOOKING_PASSWORD` | unset                               | Unset: passwordless demo login. Set: `/auth/login`                                                            |
+| `REQUEST_TIMEOUT_MS`                     | `10000`                             | Timeout per engine request                                                                                    |
+| `BOOKING_WRITES`                         | `disabled`                          | `enabled` adds `hold_room` and `confirm_booking`                                                              |
+| `BOOKING_PAYMENT_TOKEN`                  | unset                               | Payment token `confirm_booking` charges; required with `BOOKING_WRITES=enabled` (`tok_ok` on the demo engine) |
 
 ### Who the agent is
 
@@ -127,7 +143,7 @@ his role; nothing in the server can switch it to Ava to find out.
 | Custom skill          | [`.claude/skills/add-mcp-tool`](.claude/skills/add-mcp-tool/SKILL.md) | The step-by-step checklist an agent follows to add or change a tool, with a [reference](.claude/skills/add-mcp-tool/reference/write-tools.md) loaded only for write tools                                        |
 | Hooks                 | [`.claude/settings.json`](.claude/settings.json)                      | After every edit: Prettier and ESLint on that file, errors sent back to the agent. Before it finishes: typecheck and tests, so it can't stop on a red build. `.env` files are off limits                         |
 | Tool-design lint      | [`test/tool-design.test.ts`](test/tool-design.test.ts)                | Checks every tool as clients see it: `verb_noun` names, descriptions that start with a verb, a description on every input, no identity inputs, explicit annotations, an output schema, a README row              |
-| Evals                 | [`evals/`](evals/run.ts)                                              | 18 cases (English and Persian, 5 where no tool should be called) checking that a model picks the right tool with the right arguments. `pnpm eval:dry` validates them in CI; `pnpm eval` runs them against Claude |
+| Evals                 | [`evals/`](evals/run.ts)                                              | 26 cases (English and Persian, 6 where no tool should be called) checking that a model picks the right tool with the right arguments. `pnpm eval:dry` validates them in CI; `pnpm eval` runs them against Claude |
 | Recorded fixtures     | [`test/fixtures`](test/fixtures/README.md)                            | Tests run against real responses recorded from the live demo, served by a fake that checks tokens like the engines do                                                                                            |
 | Live smoke test       | [`scripts/smoke.ts`](scripts/smoke.ts)                                | Daily CI job: starts the built server over stdio, calls every tool on the live demo, checks the permissions held                                                                                                 |
 
@@ -170,8 +186,8 @@ so the agent can try the tools it is working on.
 
 ## Roadmap
 
-- Write tools with the engines' safety rails: `reserve_stock` and `hold_room` / `confirm_booking`
-  with derived idempotency keys, and `request_adjustment` that stays pending for a human approver.
+- More write tools with the engines' safety rails: `reserve_stock` with a derived idempotency key,
+  and `request_adjustment` that stays pending for a human approver.
 - Streamable HTTP transport and a hosted endpoint, so the server can be added as a remote connector.
 - Warehouses and hotels as MCP resources.
 

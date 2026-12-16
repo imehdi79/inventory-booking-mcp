@@ -22,6 +22,15 @@ export interface EngineClientOptions {
 
 type Query = Record<string, string | number | boolean | undefined>;
 
+/** What the engines accept as an Idempotency-Key. */
+const IDEMPOTENCY_KEY = /^[A-Za-z0-9_-]{8,128}$/;
+
+export interface PostResult<T> {
+  data: T;
+  /** The engine answered from its idempotency store: this key was used before, nothing new ran. */
+  replayed: boolean;
+}
+
 interface Session {
   token: string;
   expiresAtMs: number;
@@ -70,6 +79,32 @@ export class EngineClient {
       res = await this.send('GET', path, { query, token: fresh.token });
     }
     return this.read(res, path, schema);
+  }
+
+  /**
+   * A state-changing request. The engines require an Idempotency-Key on every such POST and answer
+   * a repeat of the same key with the first result, so a retry after a timeout never acts twice.
+   * A 401 is retried once after a fresh login, like get(): the engine rejected it before running it.
+   */
+  async post<S extends z.ZodType>(
+    path: string,
+    body: unknown,
+    schema: S,
+    opts: { idempotencyKey: string },
+  ): Promise<PostResult<z.infer<S>>> {
+    if (!IDEMPOTENCY_KEY.test(opts.idempotencyKey)) {
+      throw new Error(`Invalid Idempotency-Key for ${path}: use 8 to 128 of [A-Za-z0-9_-].`);
+    }
+    const headers = { 'idempotency-key': opts.idempotencyKey };
+    const first = await this.getSession();
+    let res = await this.send('POST', path, { body, token: first.token, headers });
+    if (res.status === 401) {
+      this.session = undefined;
+      const fresh = await this.getSession();
+      res = await this.send('POST', path, { body, token: fresh.token, headers });
+    }
+    const replayed = res.headers.get('idempotent-replayed') === 'true';
+    return { data: await this.read(res, path, schema), replayed };
   }
 
   private async getSession(): Promise<Session> {
@@ -121,13 +156,18 @@ export class EngineClient {
   private async send(
     method: 'GET' | 'POST',
     path: string,
-    opts: { query?: Query | undefined; body?: unknown; token?: string },
+    opts: {
+      query?: Query | undefined;
+      body?: unknown;
+      token?: string;
+      headers?: Record<string, string>;
+    },
   ): Promise<Response> {
     const url = new URL(path, `${this.baseUrl}/`);
     for (const [key, value] of Object.entries(opts.query ?? {})) {
       if (value !== undefined) url.searchParams.set(key, String(value));
     }
-    const headers: Record<string, string> = { accept: 'application/json' };
+    const headers: Record<string, string> = { accept: 'application/json', ...opts.headers };
     if (opts.body !== undefined) headers['content-type'] = 'application/json';
     if (opts.token) headers.authorization = `Bearer ${opts.token}`;
     try {

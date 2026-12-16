@@ -9,9 +9,17 @@ export interface EngineConfig {
   auth: EngineAuth;
 }
 
+/**
+ * Whether the booking write tools (hold_room, confirm_booking) exist at all. Off by default: an
+ * operator turns them on, and the payment token confirm_booking charges is configuration too,
+ * never a tool input.
+ */
+export type BookingWrites = { enabled: false } | { enabled: true; paymentToken: string };
+
 export interface Config {
   inventory: EngineConfig;
   booking: EngineConfig;
+  bookingWrites: BookingWrites;
   timeoutMs: number;
 }
 
@@ -27,6 +35,8 @@ const Env = z.object({
   INVENTORY_PASSWORD: optional(z.string().min(1)),
   BOOKING_PASSWORD: optional(z.string().min(1)),
   REQUEST_TIMEOUT_MS: optional(z.coerce.number().int().min(1_000).max(60_000)).default(10_000),
+  BOOKING_WRITES: optional(z.enum(['enabled', 'disabled'])).default('disabled'),
+  BOOKING_PAYMENT_TOKEN: optional(z.string().min(1).max(200)),
 });
 
 export function loadConfig(env: Record<string, string | undefined> = process.env): Config {
@@ -35,6 +45,12 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
     throw new Error(`Invalid configuration:\n${z.prettifyError(parsed.error)}`);
   }
   const e = parsed.data;
+  if (e.BOOKING_WRITES === 'enabled' && e.BOOKING_PAYMENT_TOKEN === undefined) {
+    throw new Error(
+      'Invalid configuration:\nBOOKING_WRITES=enabled needs BOOKING_PAYMENT_TOKEN, the payment ' +
+        'token confirm_booking charges (tok_ok on the demo engine).',
+    );
+  }
   return {
     timeoutMs: e.REQUEST_TIMEOUT_MS,
     inventory: {
@@ -45,6 +61,10 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
       baseUrl: withoutTrailingSlash(e.BOOKING_API_URL),
       auth: toAuth(e.BOOKING_USER, e.BOOKING_PASSWORD),
     },
+    bookingWrites:
+      e.BOOKING_WRITES === 'enabled' && e.BOOKING_PAYMENT_TOKEN !== undefined
+        ? { enabled: true, paymentToken: e.BOOKING_PAYMENT_TOKEN }
+        : { enabled: false },
   };
 }
 

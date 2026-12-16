@@ -1,0 +1,76 @@
+{
+  "user": "alex",
+  "request": {
+    "method": "GET",
+    "path": "/bookings/7914e1ec-8917-491a-ab59-e27ca9af0225"
+  },
+  "response": {
+    "status": 200,
+    "replayed": false,
+    "body": {
+      "booking": {
+        "id": "7914e1ec-8917-491a-ab59-e27ca9af0225",
+        "ref": "BK-S72UET",
+        "hotelOrgId": "ff7e94a6-dadd-5bc3-976a-4a99db385456",
+        "agencyOrgId": "ed7642bc-d1ef-5730-8024-4ba7faad5e94",
+        "propertyId": "885d0281-1d2c-53b7-9d93-6ff091bb5e8f",
+        "roomTypeId": "92cc8f8a-6885-59ca-beab-928235f34043",
+        "ratePlanId": "fee9d625-79f2-5ea9-86aa-0fa70b7846f2",
+        "contractId": "9db3eb2a-4563-5981-a888-0743b4542552",
+        "checkIn": "2027-01-12",
+        "checkOut": "2027-01-14",
+        "rooms": 1,
+        "guestName": "Tomas Berg",
+        "status": "held",
+        "holdExpiresAt": "2026-12-16T19:39:58.281Z",
+        "currency": "EUR",
+        "sellTotal": {
+          "amountMinor": 31416,
+          "currency": "EUR"
+        },
+        "penaltySell": null,
+        "paymentChargeId": null,
+        "createdBy": "376ab6f7-0623-589d-bb95-120ec58c19f2",
+        "createdAt": "2026-12-16T19:29:58.281Z",
+        "confirmedAt": null,
+        "cancelledAt": null,
+        "expiredAt": null
+      },
+      "nights": [
+        {
+          "night": "2027-01-12",
+          "source": "free",
+          "sell": {
+            "amountMinor": 15708,
+            "currency": "EUR"
+          }
+        },
+        {
+          "night": "2027-01-13",
+          "source": "free",
+          "sell": {
+            "amountMinor": 15708,
+            "currency": "EUR"
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "f31e3284-3612-48a4-a484-7af11977029c",
+          "seq": "14",
+          "bookingId": "7914e1ec-8917-491a-ab59-e27ca9af0225",
+          "type": "held",
+          "fromStatus": null,
+          "toStatus": "held",
+          "actorUserId": "376ab6f7-0623-589d-bb95-120ec58c19f2",
+          "data": {
+            "rooms": 1,
+            "checkIn": "2027-01-12",
+            "checkOut": "2027-01-14"
+          },
+          "createdAt": "2026-12-16T19:29:58.281Z"
+        }
+      ]
+    }
+  }
+}
