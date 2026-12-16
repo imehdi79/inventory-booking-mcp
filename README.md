@@ -13,6 +13,10 @@ The engines are [imehdi79/inventory-booking-engines](https://github.com/imehdi79
 [inventory.mehdify.com](https://inventory.mehdify.com) and [booking.mehdify.com](https://booking.mehdify.com).
 The server works against that live demo out of the box.
 
+It also ships a [booking assistant](assistant/README.md): a chat app on top of the server that
+books rooms in plain language (English, German, Persian), with a runtime confirmation gate,
+swappable model providers, cost and latency logging, conversation evals and a Docker image.
+
 The repo is also a worked example of building with coding agents: shared rules, a custom skill,
 hooks, a tool-design lint and tool-selection evals. See [How AI is used in this repo](#how-ai-is-used-in-this-repo).
 
@@ -176,9 +180,10 @@ pnpm test         # tests: real MCP client, engines faked from recorded response
 pnpm check        # typecheck, lint, format, tests, eval dry run, build
 pnpm eval         # tool-selection evals against Claude (needs ANTHROPIC_API_KEY)
 pnpm build && pnpm smoke   # read-only smoke test against the live demo
+pnpm --filter @inventory-booking/assistant check   # the booking assistant
 ```
 
-CI runs `pnpm check` on every push. It runs the evals when the repository has an
+CI runs `pnpm check` and the assistant's checks on every push, and builds the Docker image. It runs the evals when the repository has an
 `ANTHROPIC_API_KEY` secret (`EVAL_MODEL` variable to pick the model) and uploads the results.
 
 Opening the repo in Claude Code offers the server from [`.mcp.json`](.mcp.json), run from source,
@@ -188,6 +193,7 @@ so the agent can try the tools it is working on.
 
 - More write tools with the engines' safety rails: `reserve_stock` with a derived idempotency key,
   and `request_adjustment` that stays pending for a human approver.
+- A real eval run of the booking assistant with published pass rates, cost and latency.
 - Streamable HTTP transport and a hosted endpoint, so the server can be added as a remote connector.
 - Warehouses and hotels as MCP resources.
 
