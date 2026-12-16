@@ -9,15 +9,22 @@ import { BOOKING_URL, fakeEngines, INVENTORY_URL } from './fake-engines.js';
  * A real MCP client talking to the real server over an in-memory transport, with the engines
  * faked from recorded responses. Tests go through the protocol, the way a model's client would.
  */
-export async function connect(users: { inventory?: string; booking?: string } = {}) {
+export async function connect(
+  users: { inventory?: string; booking?: string } = {},
+  /** Turns the booking write tools on, as an operator would with BOOKING_WRITES=enabled. */
+  writes: { paymentToken: string } | undefined = undefined,
+) {
   const engines = fakeEngines();
   const config = loadConfig({
     INVENTORY_API_URL: INVENTORY_URL,
     BOOKING_API_URL: BOOKING_URL,
     INVENTORY_USER: users.inventory ?? 'carl@kestrel.example',
     BOOKING_USER: users.booking ?? 'alex@bluefin.example',
+    ...(writes ? { BOOKING_WRITES: 'enabled', BOOKING_PAYMENT_TOKEN: writes.paymentToken } : {}),
   });
-  const server = createServer(createDeps(config, engines.fetch));
+  const server = createServer(createDeps(config, engines.fetch), {
+    bookingWrites: config.bookingWrites.enabled,
+  });
   const client = new Client({ name: 'test-client', version: '1.0.0' });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);

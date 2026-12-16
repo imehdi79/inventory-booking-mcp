@@ -2,32 +2,18 @@ import { z } from 'zod';
 import type { BookingApi } from '../engines/booking.js';
 import { describeUser } from '../engines/client.js';
 import type { AvailabilityOption, Money, Property } from '../engines/schemas.js';
-import { formatMoney, markdownTable, normalize, plural } from '../format.js';
-import { defineTool, ToolInputError } from './define.js';
+import { formatMoney, markdownTable, plural, restrictionReason } from '../format.js';
+import {
+  CANCELLATION,
+  IsoDate,
+  MAX_NIGHTS,
+  nightsBetween,
+  pickHotels,
+  refineStay,
+} from './booking-inputs.js';
+import { defineTool } from './define.js';
 
-const MAX_NIGHTS = 30;
 const MAX_HOTELS = 10;
-const DAY_MS = 86_400_000;
-
-/** Why the engine says an option can't be booked, in words a guest would understand. */
-const REASONS: Record<string, string> = {
-  STOP_SELL: 'the hotel has stopped selling this room for these dates',
-  NO_AVAILABILITY: 'sold out on at least one night',
-  CTA: 'arrivals are closed on the check-in date',
-  CTD: 'departures are closed on the check-out date',
-  MIN_LOS: 'the minimum stay is longer than this stay',
-};
-
-const CANCELLATION: Record<string, { label: string; text: string }> = {
-  FLEX_2D_FIRST_NIGHT: {
-    label: 'Free until 2 days before',
-    text: 'Free cancellation until 2 days before arrival; after that the first night is charged.',
-  },
-  NON_REFUNDABLE: {
-    label: 'Non-refundable',
-    text: 'Non-refundable: cancelling charges the whole stay.',
-  },
-};
 
 /** Which price to lead with: what an agency sells at, else the hotel's public price, else net. */
 const PRICE_BASES = ['sell', 'price', 'net'] as const;
@@ -39,23 +25,8 @@ const TOTAL_KEYS = {
   margin: 'marginTotal',
 } as const;
 
-const nightsBetween = (checkIn: string, checkOut: string) =>
-  Math.round((Date.parse(`${checkOut}T00:00:00Z`) - Date.parse(`${checkIn}T00:00:00Z`)) / DAY_MS);
-
-/**
- * A calendar date. Not z.iso.date(): its leap-year regex costs ~300 characters of every
- * tools/list response. The short pattern plus a round-trip check rejects 2026-02-30 just the same.
- */
-const IsoDate = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD')
-  .refine((d) => {
-    const time = Date.parse(`${d}T00:00:00Z`);
-    return !Number.isNaN(time) && new Date(time).toISOString().startsWith(d);
-  }, 'Not a real date');
-
-const Input = z
-  .object({
+const Input = refineStay(
+  z.object({
     check_in: IsoDate.describe('Arrival date, YYYY-MM-DD.'),
     check_out: IsoDate.describe(
       `Departure date, YYYY-MM-DD. After check_in, at most ${MAX_NIGHTS} nights later.`,
@@ -84,15 +55,8 @@ const Input = z
       .max(12)
       .optional()
       .describe('People per room. Room types that sleep fewer are left out.'),
-  })
-  .refine((i) => nightsBetween(i.check_in, i.check_out) >= 1, {
-    path: ['check_out'],
-    message: 'check_out must be after check_in',
-  })
-  .refine((i) => nightsBetween(i.check_in, i.check_out) <= MAX_NIGHTS, {
-    path: ['check_out'],
-    message: `Search at most ${MAX_NIGHTS} nights at a time`,
-  });
+  }),
+);
 
 const Option = z.object({
   room_type: z.string(),
@@ -177,19 +141,6 @@ export const searchAvailability = defineTool({
   },
 });
 
-function pickHotels(all: Property[], query: string | undefined, actingAs: string): Property[] {
-  const list = all.map((p) => `${p.name} (${p.code})`).join(', ');
-  if (all.length === 0) throw new ToolInputError(`${actingAs} can't see any hotels.`);
-  if (query === undefined) return all;
-  const q = normalize(query);
-  const exact = all.filter((p) => normalize(p.code) === q || normalize(p.name) === q);
-  if (exact.length > 0) return exact;
-  const words = q.split(/\s+/).filter(Boolean);
-  const partial = all.filter((p) => words.every((w) => normalize(p.name).includes(w)));
-  if (partial.length > 0) return partial;
-  throw new ToolInputError(`No hotel matches "${query}". Hotels ${actingAs} can book: ${list}.`);
-}
-
 async function searchHotel(
   booking: BookingApi,
   property: Property,
@@ -259,7 +210,7 @@ function toOption(o: AvailabilityOption): OptionOut {
     room_type: o.roomTypeName,
     rate_plan: o.ratePlanCode,
     bookable: o.bookable,
-    not_bookable_because: o.reasons.map((r) => REASONS[r] ?? r),
+    not_bookable_because: o.reasons.map(restrictionReason),
     rooms_left: o.roomsLeft,
     price_basis: basis,
     per_night:

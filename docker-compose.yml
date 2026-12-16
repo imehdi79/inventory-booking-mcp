@@ -1,0 +1,41 @@
+# AI booking assistant: docker compose up --build, then open http://localhost:3000
+#
+# Defaults are safe for an offline demo: the scripted provider needs no API key, and the booking
+# write tools (hold_room, confirm_booking) are off. Override any setting in a .env file next to
+# this one (optional) or in your shell, e.g. LLM_PROVIDER=anthropic ANTHROPIC_API_KEY=... .
+#
+# Point it at a local engine (docker compose in the inventory-booking-engines repo):
+#   BOOKING_API_URL=http://host.docker.internal:<booking port>
+#   INVENTORY_API_URL=http://host.docker.internal:<inventory port>
+# The extra_hosts entry below makes host.docker.internal work on Linux too. Prefer a local engine
+# before you set BOOKING_WRITES=enabled: the public live demo is shared.
+services:
+  assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: inventory-booking-assistant:local
+    ports:
+      - '${PORT:-3000}:3000'
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: 3000
+      LLM_PROVIDER: ${LLM_PROVIDER:-scripted}
+      # Passed through only when set (shell or .env); unset otherwise, so the app default applies.
+      LLM_MODEL:
+      LLM_EFFORT: ${LLM_EFFORT:-low}
+      # Secret: read from your shell or .env, never written here.
+      ANTHROPIC_API_KEY:
+      BOOKING_API_URL: ${BOOKING_API_URL:-https://booking-api.mehdify.com}
+      INVENTORY_API_URL: ${INVENTORY_API_URL:-https://inventory-api.mehdify.com}
+      BOOKING_USER: ${BOOKING_USER:-alex@bluefin.example}
+      INVENTORY_USER: ${INVENTORY_USER:-carl@kestrel.example}
+      BOOKING_WRITES: ${BOOKING_WRITES:-disabled}
+      BOOKING_PAYMENT_TOKEN:
+      MCP_SERVER_COMMAND: node /app/dist/index.js
+      ASSISTANT_TIMEZONE: ${ASSISTANT_TIMEZONE:-Europe/Berlin}
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    restart: unless-stopped

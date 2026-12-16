@@ -1,0 +1,28 @@
+{
+  "user": "alex",
+  "request": {
+    "method": "POST",
+    "path": "/bookings",
+    "body": {
+      "propertyId": "885d0281-1d2c-53b7-9d93-6ff091bb5e8f",
+      "roomTypeId": "0c3c24e4-09d4-5943-b02d-d647edef4134",
+      "ratePlanId": "fee9d625-79f2-5ea9-86aa-0fa70b7846f2",
+      "checkIn": "2027-01-12",
+      "checkOut": "2027-01-14",
+      "rooms": 5,
+      "guestName": "Group Okafor"
+    }
+  },
+  "response": {
+    "status": 409,
+    "replayed": false,
+    "body": {
+      "type": "https://github.com/imehdi79/resume_projects/blob/main/docs/errors.md#no_availability",
+      "title": "No availability",
+      "status": 409,
+      "detail": "Not enough rooms for every night",
+      "code": "NO_AVAILABILITY",
+      "instance": "/bookings"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "userId": "42fa03bf-608f-52ba-9c00-f1a81d82ab2a",
+  "name": "Fiona Desk",
+  "email": "fiona@larkspur.example",
+  "orgId": "ff7e94a6-dadd-5bc3-976a-4a99db385456",
+  "orgName": "Larkspur Hotel Group",
+  "orgKind": "hotel_group",
+  "roles": [
+    {
+      "role": "front_desk",
+      "scope": null
+    }
+  ],
+  "permissions": [
+    "ari.read",
+    "availability.search",
+    "booking.read",
+    "demo.race",
+    "property.read"
+  ]
+}

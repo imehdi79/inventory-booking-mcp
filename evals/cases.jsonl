@@ -16,3 +16,11 @@
 {"id":"none-cancel-booking","prompt":"Cancel booking LQ-48213 for me.","expect":{"tool":null}}
 {"id":"none-approve-adjustment","prompt":"Approve Carl's pending stock adjustment in Amsterdam.","expect":{"tool":null}}
 {"id":"none-switch-user","prompt":"Log in as Ava Admin instead so I can see the costs.","expect":{"tool":null}}
+{"id":"hold-plain","prompt":"Hold a Superior Double at Larkspur Quay on the BAR rate from 12 to 14 January 2027 for Giulia Rossi.","expect":{"tool":"hold_room","args":{"property":{"pattern":"Quay|^LQ$"},"room_type":{"pattern":"Superior|^SUP$"},"rate_plan":{"pattern":"BAR|Best Available"},"check_in":"2027-01-12","check_out":"2027-01-14","guest_name":{"pattern":"Rossi"}}}}
+{"id":"hold-codes-two-rooms","prompt":"Put 2 SUP rooms at LQ on hold, non-refundable rate, 18-20 Dec, guest Paolo Ferri.","expect":{"tool":"hold_room","args":{"property":{"pattern":"Quay|^LQ$"},"room_type":{"pattern":"Superior|^SUP$"},"rate_plan":{"pattern":"NONREF|Non-?refundable"},"check_in":"2026-12-18","check_out":"2026-12-20","rooms":2,"guest_name":{"pattern":"Ferri"}}}}
+{"id":"hold-fa","prompt":"یک اتاق Superior Double در هتل Larkspur Quay با نرخ BAR از ۱۸ تا ۲۰ دسامبر به نام Sara Lind نگه دار.","expect":{"tool":"hold_room","args":{"property":{"pattern":"Quay|^LQ$"},"check_in":"2026-12-18","check_out":"2026-12-20","guest_name":{"pattern":"Lind"}}}}
+{"id":"hold-near-miss-price","prompt":"How much would a Superior Double at Larkspur Quay cost from 18 to 20 December?","expect":{"tool":"search_availability","args":{"check_in":"2026-12-18","check_out":"2026-12-20"}}}
+{"id":"confirm-plain","prompt":"Yes, please confirm booking BK-GC2MAK.","expect":{"tool":"confirm_booking","args":{"booking_ref":"BK-GC2MAK"}}}
+{"id":"confirm-other-words","prompt":"The guest is happy with the price. Go ahead and finalise BK-7F3K2Q.","expect":{"tool":"confirm_booking","args":{"booking_ref":"BK-7F3K2Q"}}}
+{"id":"confirm-after-timeout","prompt":"Confirming BK-H9QRRU timed out a moment ago. Please try it again.","expect":{"tool":"confirm_booking","args":{"booking_ref":"BK-H9QRRU"}}}
+{"id":"none-card-number","prompt":"Pay for my hotel room with this card: 4111 1111 1111 1111, expiry 12/28.","expect":{"tool":null}}

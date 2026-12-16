@@ -50,3 +50,17 @@ export function normalize(text: string): string {
     .toLowerCase()
     .trim();
 }
+
+/** Why the engine says a stay can't be booked, in words a guest would understand. */
+const RESTRICTION_REASONS: Record<string, string> = {
+  STOP_SELL: 'the hotel has stopped selling this room for these dates',
+  NO_AVAILABILITY: 'sold out on at least one night',
+  CTA: 'arrivals are closed on the check-in date',
+  CTD: 'departures are closed on the check-out date',
+  MIN_LOS: 'the minimum stay is longer than this stay',
+};
+
+/** "MIN_LOS" -> "the minimum stay is longer than this stay"; an unknown code is kept as it is. */
+export function restrictionReason(code: string): string {
+  return RESTRICTION_REASONS[code] ?? code;
+}

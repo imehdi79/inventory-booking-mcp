@@ -1,9 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
+import { z } from 'zod';
 import { EngineClient, type FetchLike } from '../../src/engines/client.js';
 import { EngineContractError, EngineError } from '../../src/engines/errors.js';
 import { InventoryApi } from '../../src/engines/inventory.js';
 import { connect, textOf } from '../support/connect.js';
-import { fakeEngines, INVENTORY_URL } from '../support/fake-engines.js';
+import { BOOKING_URL, fakeEngines, INVENTORY_URL } from '../support/fake-engines.js';
 
 let session: Awaited<ReturnType<typeof connect>> | undefined;
 afterEach(async () => {
@@ -20,6 +22,25 @@ const inventoryApi = (fetch: FetchLike) =>
       fetch,
     }),
   );
+
+const bookingClient = (fetch: FetchLike) =>
+  new EngineClient({
+    name: 'booking',
+    baseUrl: BOOKING_URL,
+    auth: { kind: 'demo', email: 'alex@bluefin.example' },
+    fetch,
+  });
+
+/** A hold body recorded twice at once on the local engine: once held, once REQUEST_IN_PROGRESS. */
+const raceBody = (
+  JSON.parse(
+    readFileSync(
+      new URL('../fixtures/local-2026-12-16/booking/hold-race-a.json', import.meta.url),
+      'utf8',
+    ),
+  ) as { request: { body: unknown } }
+).request.body;
+const Held = z.object({ ref: z.string(), status: z.string() });
 
 describe('engine client', () => {
   it('logs in once and reuses the token', async () => {
@@ -131,6 +152,51 @@ describe('engine client', () => {
 
     expect(seen.map((s) => s.path)).toEqual(['/auth/login', '/warehouses']);
     expect(seen[0]?.body).toEqual({ email: 'pat@example.com', password: 'pw' });
+  });
+
+  it('posts with the Idempotency-Key and tells a replayed answer from a new one', async () => {
+    const engines = fakeEngines();
+    const client = bookingClient(engines.fetch);
+    const first = await client.post('/bookings', raceBody, Held, { idempotencyKey: 'race-key-1' });
+    const again = await client.post('/bookings', raceBody, Held, { idempotencyKey: 'race-key-1' });
+
+    expect(first).toEqual({ data: { ref: 'BK-UQ8XDX', status: 'held' }, replayed: false });
+    expect(again).toEqual({ data: first.data, replayed: true });
+    expect(engines.requests.filter((r) => r.method === 'POST').at(-1)?.idempotencyKey).toBe(
+      'race-key-1',
+    );
+  });
+
+  it('asks the model to retry unchanged when the same request is still running', async () => {
+    const engines = fakeEngines();
+    const client = bookingClient(engines.fetch);
+    await client.post('/bookings', raceBody, Held, { idempotencyKey: 'race-key-1' });
+    const second = client.post('/bookings', raceBody, Held, { idempotencyKey: 'race-key-2' });
+
+    await expect(second).rejects.toThrow(
+      'The booking engine is still working on this same request (REQUEST_IN_PROGRESS). ' +
+        'Wait a few seconds and repeat the call unchanged; it will not run twice.',
+    );
+  });
+
+  it('logs in again once when a POST meets an expired token', async () => {
+    const engines = fakeEngines();
+    const client = bookingClient(engines.fetch);
+    await client.whoAmI();
+    engines.revokeAllTokens();
+    await client.post('/bookings', raceBody, Held, { idempotencyKey: 'race-key-1' });
+
+    expect(engines.logins.booking).toBe(2);
+  });
+
+  it('refuses an Idempotency-Key the engines would reject, before any request', async () => {
+    const engines = fakeEngines();
+    const client = bookingClient(engines.fetch);
+
+    await expect(client.post('/bookings', {}, Held, { idempotencyKey: 'short' })).rejects.toThrow(
+      'Invalid Idempotency-Key',
+    );
+    expect(engines.requests).toEqual([]);
   });
 
   it('tells the model that a forbidden action cannot be fixed by switching users', () => {

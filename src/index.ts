@@ -6,7 +6,9 @@ import { VERSION } from './version.js';
 
 async function main(): Promise<void> {
   const config = loadConfig();
-  const server = createServer(createDeps(config));
+  const server = createServer(createDeps(config), {
+    bookingWrites: config.bookingWrites.enabled,
+  });
   await server.connect(new StdioServerTransport());
 
   const shutdown = () => {
@@ -18,7 +20,8 @@ async function main(): Promise<void> {
   console.error(
     `inventory-booking-mcp ${VERSION} on stdio. ` +
       `Inventory: ${config.inventory.auth.email} at ${config.inventory.baseUrl}. ` +
-      `Booking: ${config.booking.auth.email} at ${config.booking.baseUrl}.`,
+      `Booking: ${config.booking.auth.email} at ${config.booking.baseUrl}. ` +
+      `Booking writes (hold_room, confirm_booking): ${config.bookingWrites.enabled ? 'enabled' : 'disabled'}.`,
   );
 }
 

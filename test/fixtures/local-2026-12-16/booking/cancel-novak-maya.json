@@ -1,0 +1,59 @@
+{
+  "user": "maya",
+  "request": {
+    "method": "POST",
+    "path": "/bookings/d4b83f37-a1ee-42e0-a9d4-530f09ad89f0/cancel",
+    "body": {}
+  },
+  "response": {
+    "status": 200,
+    "replayed": false,
+    "body": {
+      "id": "d4b83f37-a1ee-42e0-a9d4-530f09ad89f0",
+      "ref": "BK-JUTRPE",
+      "hotelOrgId": "ff7e94a6-dadd-5bc3-976a-4a99db385456",
+      "agencyOrgId": "ed7642bc-d1ef-5730-8024-4ba7faad5e94",
+      "propertyId": "885d0281-1d2c-53b7-9d93-6ff091bb5e8f",
+      "roomTypeId": "92cc8f8a-6885-59ca-beab-928235f34043",
+      "ratePlanId": "fee9d625-79f2-5ea9-86aa-0fa70b7846f2",
+      "contractId": "9db3eb2a-4563-5981-a888-0743b4542552",
+      "checkIn": "2027-01-12",
+      "checkOut": "2027-01-14",
+      "rooms": 1,
+      "guestName": "Lena Novak",
+      "status": "cancelled",
+      "holdExpiresAt": "2026-12-16T19:39:58.496Z",
+      "currency": "EUR",
+      "priceTotal": {
+        "amountMinor": 33000,
+        "currency": "EUR"
+      },
+      "netTotal": {
+        "amountMinor": 28050,
+        "currency": "EUR"
+      },
+      "sellTotal": {
+        "amountMinor": 31416,
+        "currency": "EUR"
+      },
+      "marginTotal": {
+        "amountMinor": 3366,
+        "currency": "EUR"
+      },
+      "penaltyNet": {
+        "amountMinor": 0,
+        "currency": "EUR"
+      },
+      "penaltySell": {
+        "amountMinor": 0,
+        "currency": "EUR"
+      },
+      "paymentChargeId": null,
+      "createdBy": "376ab6f7-0623-589d-bb95-120ec58c19f2",
+      "createdAt": "2026-12-16T19:29:58.496Z",
+      "confirmedAt": null,
+      "cancelledAt": "2026-12-16T19:29:58.516Z",
+      "expiredAt": null
+    }
+  }
+}

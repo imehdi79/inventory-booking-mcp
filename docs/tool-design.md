@@ -69,9 +69,14 @@ An error message says what happened and what to try next.
   `destructiveHint: false`. **(checked, and enforced by the `ToolHints` type)**
 - `openWorldHint: true`: every tool talks to an external system.
 
-## 8. Write tools (next)
+## 8. Write tools
 
-The first write tools (`reserve_stock`, `hold_room`) follow the extra rules in
+Write tools (`hold_room` and `confirm_booking` so far; `reserve_stock` next) follow the extra rules in
 [.claude/skills/add-mcp-tool/reference/write-tools.md](../.claude/skills/add-mcp-tool/reference/write-tools.md):
 idempotency keys on every call, the engine's two-step hold and confirm, and no tool that approves
 a maker-checker step for a human.
+
+- They are registered only when the operator enables them (`BOOKING_WRITES=enabled`); the default
+  server is read-only. `test/tool-design.test.ts` lints them with writes enabled.
+- Secrets a write needs (the payment token) are configuration, held by the engine API wrapper,
+  and never an input or part of a result.

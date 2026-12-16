@@ -1,0 +1,42 @@
+{
+  "user": "alex",
+  "request": {
+    "method": "POST",
+    "path": "/bookings/ba604f69-5ec7-4aa8-8aeb-26a356b18437/confirm",
+    "body": {
+      "paymentToken": "tok_ok"
+    }
+  },
+  "response": {
+    "status": 200,
+    "replayed": true,
+    "body": {
+      "id": "ba604f69-5ec7-4aa8-8aeb-26a356b18437",
+      "ref": "BK-GC2MAK",
+      "rooms": 1,
+      "status": "confirmed",
+      "checkIn": "2027-01-12",
+      "checkOut": "2027-01-14",
+      "currency": "EUR",
+      "createdAt": "2026-12-16T19:29:58.313Z",
+      "createdBy": "376ab6f7-0623-589d-bb95-120ec58c19f2",
+      "expiredAt": null,
+      "guestName": "Giulia Rossi",
+      "sellTotal": {
+        "currency": "EUR",
+        "amountMinor": 31416
+      },
+      "contractId": "9db3eb2a-4563-5981-a888-0743b4542552",
+      "hotelOrgId": "ff7e94a6-dadd-5bc3-976a-4a99db385456",
+      "propertyId": "885d0281-1d2c-53b7-9d93-6ff091bb5e8f",
+      "ratePlanId": "fee9d625-79f2-5ea9-86aa-0fa70b7846f2",
+      "roomTypeId": "92cc8f8a-6885-59ca-beab-928235f34043",
+      "agencyOrgId": "ed7642bc-d1ef-5730-8024-4ba7faad5e94",
+      "cancelledAt": null,
+      "confirmedAt": "2026-12-16T19:29:58.345Z",
+      "penaltySell": null,
+      "holdExpiresAt": "2026-12-16T19:39:58.313Z",
+      "paymentChargeId": "ch_ba604f69-5ec7-4aa8-8aeb-26a356b18437"
+    }
+  }
+}

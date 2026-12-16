@@ -1,0 +1,22 @@
+{
+  "user": "alex",
+  "request": {
+    "method": "POST",
+    "path": "/bookings/d4b83f37-a1ee-42e0-a9d4-530f09ad89f0/confirm",
+    "body": {
+      "paymentToken": "tok_ok"
+    }
+  },
+  "response": {
+    "status": 409,
+    "replayed": false,
+    "body": {
+      "type": "https://github.com/imehdi79/resume_projects/blob/main/docs/errors.md#invalid_transition",
+      "title": "Invalid state transition",
+      "status": 409,
+      "detail": "A cancelled booking cannot become confirmed",
+      "code": "INVALID_TRANSITION",
+      "instance": "/bookings/d4b83f37-a1ee-42e0-a9d4-530f09ad89f0/confirm"
+    }
+  }
+}

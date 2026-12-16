@@ -138,9 +138,13 @@ function loadCases(url: URL): Case[] {
     });
 }
 
-/** The tools exactly as a client receives them from tools/list. No engine is called. */
+/**
+ * The tools exactly as a client receives them from tools/list, with the booking write tools on so
+ * they are evaluated too. No engine is called (the payment token is never used here).
+ */
 async function listTools(): Promise<Tool[]> {
-  const server = createServer(createDeps(loadConfig({})));
+  const config = loadConfig({ BOOKING_WRITES: 'enabled', BOOKING_PAYMENT_TOKEN: 'tok_ok' });
+  const server = createServer(createDeps(config), { bookingWrites: true });
   const client = new Client({ name: 'evals', version: '1.0.0' });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);

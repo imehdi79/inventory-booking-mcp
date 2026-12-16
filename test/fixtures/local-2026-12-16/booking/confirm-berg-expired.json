@@ -1,0 +1,22 @@
+{
+  "user": "alex",
+  "request": {
+    "method": "POST",
+    "path": "/bookings/7914e1ec-8917-491a-ab59-e27ca9af0225/confirm",
+    "body": {
+      "paymentToken": "tok_ok"
+    }
+  },
+  "response": {
+    "status": 409,
+    "replayed": false,
+    "body": {
+      "type": "https://github.com/imehdi79/resume_projects/blob/main/docs/errors.md#hold_expired",
+      "title": "Hold expired",
+      "status": 409,
+      "detail": "The hold has expired",
+      "code": "HOLD_EXPIRED",
+      "instance": "/bookings/7914e1ec-8917-491a-ab59-e27ca9af0225/confirm"
+    }
+  }
+}

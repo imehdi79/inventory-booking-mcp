@@ -1,0 +1,21 @@
+{
+  "user": "alex",
+  "request": {
+    "method": "POST",
+    "path": "/bookings/29e911df-95c4-45c4-b64e-cd463743f606/confirm",
+    "body": {
+      "paymentToken": "tok_declined"
+    }
+  },
+  "response": {
+    "status": 402,
+    "replayed": true,
+    "body": {
+      "code": "PAYMENT_DECLINED",
+      "type": "https://github.com/imehdi79/resume_projects/blob/main/docs/errors.md#payment_declined",
+      "title": "Payment declined",
+      "status": 402,
+      "instance": "/bookings/29e911df-95c4-45c4-b64e-cd463743f606/confirm"
+    }
+  }
+}

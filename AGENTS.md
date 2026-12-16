@@ -27,14 +27,16 @@ engine (`search_availability`). By default it talks to the public live demo
 ## Map
 
 - `src/index.ts`: stdio entry point. `src/server.ts`: McpServer, server instructions, wiring.
-- `src/config.ts`: environment settings (engine URLs, which user, timeout).
+- `src/config.ts`: environment settings (engine URLs, which user, timeout, whether the booking
+  write tools are on and the payment token they charge).
 - `src/engines/client.ts`: HTTP client per engine: demo or password login, token cache, one
   re-login on 401, problem+json to `EngineError`. `src/engines/schemas.ts`: response schemas
   mirrored from the engines' `@repo/contracts`. `inventory.ts`, `booking.ts`: endpoint wrappers.
 - `src/tools/`: one file per tool, `define.ts` (the `ToolDefinition` shape), `index.ts` (registry).
 - `test/support/`: `connect.ts` (in-memory MCP client and server), `fake-engines.ts` (both engines
-  served from `test/fixtures/live-*/`). `test/tool-design.test.ts`: the tool design rules.
-- `evals/`: `cases.jsonl` and `run.ts`. `scripts/smoke.ts`: live smoke test.
+  served from `test/fixtures/live-*/`, booking writes from `test/fixtures/local-*/`). `test/tool-design.test.ts`: the tool design rules.
+- `evals/`: `cases.jsonl` and `run.ts`. `scripts/smoke.ts`: live smoke test (read-only).
+  `scripts/record-write-fixtures.ts`: records the booking write fixtures from a local engine.
 - `docs/tool-design.md`: how tools are shaped. `docs/adr/`: decisions.
 
 ## Rules
