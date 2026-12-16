@@ -197,6 +197,10 @@ so the agent can try the tools it is working on.
 - Streamable HTTP transport and a hosted endpoint, so the server can be added as a remote connector.
 - Warehouses and hotels as MCP resources.
 
+## Author
+
+Built and maintained by [Mehdi Rezaei](https://github.com/imehdi79).
+
 ## License
 
 [MIT](LICENSE)
