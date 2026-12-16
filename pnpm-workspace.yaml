@@ -1,0 +1,3 @@
+# The root package is the MCP server; assistant/ is an MCP client of it with its own dependencies.
+packages:
+  - assistant

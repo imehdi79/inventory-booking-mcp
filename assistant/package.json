@@ -1,0 +1,37 @@
+{
+  "name": "@inventory-booking/assistant",
+  "version": "0.1.0",
+  "description": "AI booking assistant: plain-language hotel booking over the inventory-booking MCP server, with a confirmation gate, evals and per-request cost and latency.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/main.ts",
+    "start": "node dist/main.js",
+    "chat": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "eval": "tsx evals/run.ts",
+    "eval:dry": "tsx evals/run.ts --dry",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm eval:dry && pnpm build"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "@hono/node-server": "^1.19.0",
+    "@modelcontextprotocol/client": "2.5.0",
+    "hono": "^4.10.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
+    "@types/node": "^24.19.4",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
