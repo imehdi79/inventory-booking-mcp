@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "AI booking assistant: plain-language hotel booking over the inventory-booking MCP server, with a confirmation gate, evals and per-request cost and latency.",
   "license": "MIT",
+  "author": "Mehdi Rezaei (https://github.com/imehdi79)",
   "private": true,
   "type": "module",
   "engines": {
