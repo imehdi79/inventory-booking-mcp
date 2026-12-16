@@ -189,12 +189,13 @@ export function checkConfirmation(check: ConfirmCheck): GateDecision {
       'Hold a room with hold_room first, show the person the summary and wait for their yes.',
     );
   }
-  const ref = check.call.args.bookingRef;
-  if (typeof ref !== 'string' || ref.trim() !== hold.bookingRef) {
+  // The server's input is booking_ref; accept bookingRef too. The server upper-cases refs.
+  const ref = check.call.args.booking_ref ?? check.call.args.bookingRef;
+  if (typeof ref !== 'string' || ref.trim().toUpperCase() !== hold.bookingRef.toUpperCase()) {
     return block(
       'ref_mismatch',
       `the only hold in this conversation is ${hold.bookingRef}.`,
-      `Use bookingRef "${hold.bookingRef}" only after the person confirmed that hold. ${ASK_AGAIN}`,
+      `Use booking_ref "${hold.bookingRef}" only after the person confirmed that hold. ${ASK_AGAIN}`,
     );
   }
   const expires = Date.parse(hold.expiresAt);
@@ -207,7 +208,10 @@ export function checkConfirmation(check: ConfirmCheck): GateDecision {
     );
   }
   if (input?.action !== undefined) {
-    if (input.action.kind === 'confirm' && input.action.bookingRef === hold.bookingRef) {
+    if (
+      input.action.kind === 'confirm' &&
+      input.action.bookingRef.toUpperCase() === hold.bookingRef.toUpperCase()
+    ) {
       return { allowed: true, via: 'action' };
     }
     // A decline, or a button for some other hold, is never a yes to this one.

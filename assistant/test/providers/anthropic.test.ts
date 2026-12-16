@@ -203,7 +203,7 @@ describe('AnthropicProvider responses', () => {
           role: 'assistant',
           parts: [{ type: 'text', text: 'hello' }],
           providerState: { provider: 'openai', model: 'x', content: [{ type: 'bogus' }] },
-        } as Message,
+        },
       ]),
       'm',
       'low',

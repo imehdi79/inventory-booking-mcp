@@ -1,0 +1,24 @@
+# Only package manifests, tsconfig files and src/ are needed to build the image.
+.git
+.github
+.claude
+**/node_modules
+**/dist
+**/coverage
+.env
+.env.*
+**/.env
+**/.env.*
+evals
+assistant/evals
+**/evals/results
+test
+assistant/test
+scripts
+docs
+*.md
+*.log
+.DS_Store
+Dockerfile
+.dockerignore
+docker-compose.yml

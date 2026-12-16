@@ -337,3 +337,28 @@ describe('ConfirmationGate (per session)', () => {
     expect(gate.pendingHold?.bookingRef).toBe('BK-1001');
   });
 });
+
+describe('server argument spelling', () => {
+  it('reads booking_ref and ignores case, as the server does', () => {
+    const gate = new ConfirmationGate(() => new Date('2026-01-01T00:00:00Z'));
+    gate.recordOutcome(
+      { id: 'h', name: 'hold_room', args: {} },
+      {
+        content: 'held',
+        isError: false,
+        structured: {
+          bookingRef: 'BK-ABC123',
+          bookingId: 'x',
+          status: 'held',
+          holdExpiresAt: '2026-01-01T00:10:00Z',
+          total: '€10.00',
+          currency: 'EUR',
+        },
+      },
+    );
+    gate.recordPersonInput({ action: { kind: 'confirm', bookingRef: 'bk-abc123' } });
+    expect(
+      gate.check({ id: 'c', name: 'confirm_booking', args: { booking_ref: 'bk-abc123' } }),
+    ).toBeNull();
+  });
+});

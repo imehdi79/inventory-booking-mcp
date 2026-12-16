@@ -2,15 +2,13 @@
  * Terminal chat with the assistant: `pnpm --filter assistant chat`.
  *
  * `runCli` takes the assistant and its streams as parameters, so tests drive it with a fake
- * assistant and in-memory streams. `main` builds the real assistant from ./assistant-factory.js,
- * loaded with a dynamic import: that file is written by another task, and a dynamic import with a
- * non-literal specifier keeps this file compiling until it exists. Once it does, `main` can switch
- * to a static import and drop the runtime shape check.
+ * assistant and in-memory streams. `main` builds the real assistant with createAssistant().
  */
 import { randomUUID } from 'node:crypto';
 import { createInterface } from 'node:readline';
 import { pathToFileURL } from 'node:url';
 import type { Readable, Writable } from 'node:stream';
+import { createAssistant } from './assistant-factory.js';
 import type { SessionStore } from './sessions/store.js';
 import type { Telemetry } from './telemetry/telemetry.js';
 import type { Assistant, TurnInput, TurnResult } from './types.js';
@@ -101,37 +99,17 @@ export async function runCli(assistant: Assistant, io: CliIo): Promise<void> {
   }
 }
 
-function isAssistant(value: unknown): value is Assistant {
-  return (
-    typeof value === 'object' &&
-    value !== null &&
-    'handleTurn' in value &&
-    typeof value.handleTurn === 'function'
-  );
-}
-
-/**
- * Expected contract of ./assistant-factory.js: a named export `createAssistant()` returning an
- * Assistant, or a promise of one. A `close()` method on it, if any, is called on exit.
- */
 async function main(): Promise<void> {
-  const factoryPath = './assistant-factory.js';
-  const factory: unknown = await import(factoryPath);
-  const create =
-    typeof factory === 'object' && factory !== null && 'createAssistant' in factory
-      ? factory.createAssistant
-      : undefined;
-  if (typeof create !== 'function') {
-    throw new Error('assistant-factory.js must export createAssistant()');
-  }
-  const assistant: unknown = await (create as () => unknown)();
-  if (!isAssistant(assistant)) throw new Error('createAssistant() did not return an Assistant');
+  const assistant = await createAssistant();
   try {
-    await runCli(assistant, { input: process.stdin, output: process.stdout });
+    // The same store as the agent loop, so the conversation's history is kept between turns.
+    await runCli(assistant, {
+      input: process.stdin,
+      output: process.stdout,
+      sessions: assistant.sessions,
+    });
   } finally {
-    if ('close' in assistant && typeof assistant.close === 'function') {
-      await (assistant.close as () => Promise<void> | void)();
-    }
+    await assistant.close();
   }
 }
 

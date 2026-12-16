@@ -60,7 +60,9 @@ export interface CreateAppOptions {
   trustProxy?: boolean;
 }
 
-export const MAX_MESSAGE_CHARS = 4000;
+/** Same limit as the agent loop's input check, so HTTP and the loop agree. */
+export { MAX_MESSAGE_CHARS } from '../guardrails/input-checks.js';
+import { MAX_MESSAGE_CHARS } from '../guardrails/input-checks.js';
 
 const sessionIdSchema = z.string().trim().min(1).max(100);
 const bookingRefSchema = z

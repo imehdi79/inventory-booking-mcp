@@ -9,7 +9,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node -e \"import('node:fs').then((fs) => fs.cpSync('src/web', 'dist/web', { recursive: true }))\"",
     "dev": "tsx src/main.ts",
     "start": "node dist/main.js",
     "chat": "tsx src/cli.ts",
